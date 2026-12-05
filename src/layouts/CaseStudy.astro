@@ -14,6 +14,7 @@ interface Props {
 const { caseStudy } = Astro.props;
 const {
   title,
+  seoTitle,
   description,
   pubDate,
   updatedDate,
@@ -30,7 +31,7 @@ const articleUrl = new URL(Astro.url.pathname, siteUrl).toString();
 ---
 
 <BaseLayout
-  title={`${client} Case Study: ${title}`}
+  title={seoTitle ?? title}
   description={description}
   image={heroImage?.src}
   ogType="article"
@@ -39,7 +40,7 @@ const articleUrl = new URL(Astro.url.pathname, siteUrl).toString();
     <JsonLd
       type="BlogPosting"
       data={{
-        headline: `${client} Case Study: ${title}`,
+        headline: title,
         description: description,
         url: articleUrl,
         datePublished: pubDate.toISOString(),

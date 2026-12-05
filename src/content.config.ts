@@ -11,6 +11,7 @@ const caseStudies = defineCollection({
     z.object({
       title: z.string(),
       description: z.string().max(160),
+      seoTitle: z.string().max(60).optional(),
       pubDate: z.coerce.date(),
       updatedDate: z.coerce.date().optional(),
       heroImage: image().optional(),
