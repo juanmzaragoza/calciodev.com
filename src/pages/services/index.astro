@@ -5,12 +5,13 @@ import Footer from '../../components/layout/Footer.astro';
 import JsonLd from '../../components/seo/JsonLd.astro';
 import Icon from '../../components/ui/Icon.astro';
 
-const title = 'Test Automation Services & Software Development';
-const description = 'Test automation services with Playwright, plus software rescue, tech debt audits and embedded analytics for B2B teams. Fixed scope.';
+const title = 'Software Test Automation Services — CALCIO DEV';
+const description = 'Expert test automation services: QA audits, critical flow testing, and dedicated QA retainers for US software teams. Ship faster with confidence.';
 
 const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://calciodev.com';
 
 const services = [
+  { name: 'Software Test Automation Services', serviceType: 'Test automation', description: 'Expert test automation services for US software teams: QA audits, critical flow testing suites, regression automation, and dedicated QA retainers.' },
   { name: 'Architecture & Technical Debt Audit', serviceType: 'Software audit', description: 'A two-week, fixed-scope review of architecture, security, testing, CI/CD, dependencies and scalability, with a prioritized roadmap. USD 1,000–2,000.' },
   { name: 'Project Rescue', serviceType: 'Software development', description: 'Take over half-built or abandoned software, recover code and account ownership, and ship to production.' },
   { name: 'Custom Software & Integrations', serviceType: 'Software development', description: 'Bespoke systems, APIs, integrations (ERP, CRM, legacy) and payments with Stripe.' },
@@ -25,7 +26,7 @@ const services = [
 ];
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} appendSiteName={false}>
   <Fragment slot="head">
     {services.map((s) => (
       <JsonLd
@@ -48,7 +49,7 @@ const services = [
   <section class="bg-[var(--bg)] pt-20 pb-12 md:pt-28 md:pb-16">
     <div class="mx-auto max-w-4xl px-6 text-center">
       <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-[var(--text-primary)] mb-6">
-        QA Automation & Software Development Services
+        Software Test Automation Services & QA Solutions
       </h1>
       <p class="text-lg text-[var(--text-secondary)] max-w-2xl mx-auto">
         Software development and QA automation for growing teams. We rescue half-built projects, audit technical debt, and make sure releases stop being a gamble.
@@ -165,7 +166,10 @@ const services = [
   <!-- Test -->
   <section class="py-12 md:py-16">
     <div class="mx-auto max-w-4xl px-6">
-      <h2 class="text-sm font-bold uppercase tracking-wide text-[var(--color-primary-600)] mb-8">Test</h2>
+      <h2 class="text-sm font-bold uppercase tracking-wide text-[var(--color-primary-600)] mb-4">Test Automation & Quality Assurance</h2>
+      <p class="text-[var(--text-secondary)] mb-8 max-w-3xl">
+        We provide <strong>software test automation services</strong> for US-based engineering teams that need reliable, maintainable QA without hiring full-time. From one-time QA audits to ongoing <strong>automated software testing services</strong>, we cover the full spectrum: critical flow coverage, regression suites, and dedicated QA retainers.
+      </p>
       <div class="grid md:grid-cols-2 gap-8">
         <div class="p-6 border border-[var(--border)] rounded-lg">
           <Icon name="shield-check" class="mb-4" />
@@ -200,7 +204,9 @@ const services = [
           <a href="/services/qa-outsourcing/" class="text-sm font-semibold text-[var(--color-primary-600)] hover:underline">See QA Outsourcing →</a>
         </div>
       </div>
-
+      <p class="mt-8">
+        <a href="/services/qa-outsourcing/" class="font-semibold text-[var(--color-primary-600)] hover:underline">Need to outsource your entire QA process? →</a>
+      </p>
     </div>
   </section>
 
