@@ -1,0 +1,175 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/layout/Header.astro';
+import Footer from '../../components/layout/Footer.astro';
+import Icon from '../../components/ui/Icon.astro';
+
+// Full title includes the brand, so the layout must not append it again.
+const title = 'QA Outsourcing Services — Playwright & Test Automation | CALCIO';
+const description = 'Outsource your QA to CALCIO. Playwright E2E tests, CI quality gates and full test coverage — fixed scope, no surprises.';
+
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://calciodev.com';
+const pageUrl = `${siteUrl}/services/qa-outsourcing/`;
+const calendly = 'https://calendly.com/juanmanuelzaragoza/30min';
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'QA Outsourcing Services',
+  description:
+    'QA outsourcing services including Playwright E2E testing, CI quality gates, and full test suite management.',
+  provider: {
+    '@type': 'Organization',
+    name: 'CALCIO DEV LLC',
+    url: 'https://calciodev.com',
+  },
+  serviceType: 'QA Automation',
+  areaServed: 'US',
+  url: 'https://calciodev.com/services/qa-outsourcing/',
+};
+
+const offers = [
+  {
+    name: 'QA & Release Risk Audit',
+    description: 'We review the current state of your testing, map the risks and give you a prioritized plan.',
+    result: 'You know exactly what to fix first.',
+  },
+  {
+    name: 'Critical Flows Suite',
+    description: 'Playwright coverage of your most critical flows, wired into CI as a quality gate.',
+    result: 'Every push is blocked if something breaks.',
+  },
+  {
+    name: 'QA Retainer',
+    description: 'We maintain the suite, control flakiness and cover new features as they ship.',
+    result: 'Quality grows with the product.',
+  },
+  {
+    name: 'Embedded QA Contractor',
+    description: 'QA embedded in your team, part-time or full-time.',
+    result: 'Clear ownership of quality without hiring in-house.',
+  },
+];
+
+const audience = [
+  'Teams with no in-house QA that don\'t want to build the process from scratch.',
+  'Startups in scaling mode where every release is a risk.',
+  'Platforms where a broken deploy costs revenue or reputation.',
+  'CTOs who want clear ownership of quality without adding headcount.',
+];
+
+const steps = [
+  { title: 'Audit', text: 'We understand the current state and map the risks.' },
+  { title: 'Critical Flows Suite', text: 'We cover what hurts most first.' },
+  { title: 'Retainer or Contractor', text: 'We maintain the suite and grow the coverage.' },
+];
+---
+
+<BaseLayout title={title} description={description} canonicalUrl={pageUrl} appendSiteName={false}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+  </Fragment>
+  <Header slot="header" />
+
+  <!-- Hero -->
+  <section class="bg-[var(--bg)] pt-20 pb-12 md:pt-28 md:pb-16">
+    <div class="mx-auto max-w-3xl px-6 text-center">
+      <a href="/services/" class="text-xs font-semibold uppercase tracking-wide text-[var(--color-primary-600)] hover:underline">← All services</a>
+      <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-[var(--text-primary)] mt-3 mb-6">
+        QA Outsourcing Services — We Handle Your Release Risk
+      </h1>
+      <p class="text-lg text-[var(--text-secondary)] mb-8">
+        Most teams know how to build. QA outsourcing solves a different problem: who is responsible for catching what breaks before it reaches production. We take that responsibility — so your engineers can ship without manually clicking through every flow before every deploy.
+      </p>
+      <a href={calendly} target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-6 py-3 bg-[var(--color-primary-600)] text-white font-semibold rounded-lg hover:bg-[var(--color-primary-700)] transition-colors">
+        Book a 30-min Call
+      </a>
+    </div>
+  </section>
+
+  <!-- What you get -->
+  <section class="py-12 md:py-16 bg-[var(--bg-secondary)]">
+    <div class="mx-auto max-w-4xl px-6">
+      <h2 class="text-3xl font-bold text-[var(--text-primary)] mb-4 text-center">What You Get When You Outsource QA to CALCIO</h2>
+      <p class="text-[var(--text-secondary)] mb-10 text-center max-w-2xl mx-auto">
+        Think of it as QA as a service: you pick how much of the work we take, and we own the result. Four ways to work together.
+      </p>
+      <div class="grid md:grid-cols-2 gap-6">
+        {offers.map((o) => (
+          <div class="p-6 border border-[var(--border)] rounded-lg bg-[var(--bg)]">
+            <Icon name="shield-check" class="mb-4" />
+            <h3 class="text-xl font-bold text-[var(--text-primary)] mb-3">{o.name}</h3>
+            <p class="text-sm text-[var(--text-secondary)] mb-3">{o.description}</p>
+            <p class="text-sm font-semibold text-[var(--color-primary-600)]">{o.result}</p>
+          </div>
+        ))}
+      </div>
+      <p class="mt-8 text-center">
+        <a href="/case-studies/ticketing-platform/" class="text-sm font-semibold text-[var(--color-primary-600)] hover:underline">See how we did it for a high-volume ticketing platform →</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Who it's for -->
+  <section class="py-12 md:py-16">
+    <div class="mx-auto max-w-3xl px-6">
+      <h2 class="text-3xl font-bold text-[var(--text-primary)] mb-8 text-center">Who Is QA Outsourcing For?</h2>
+      <ul class="space-y-4">
+        {audience.map((item) => (
+          <li class="flex gap-3">
+            <span class="text-[var(--color-primary-600)] font-bold">→</span>
+            <p class="text-[var(--text-secondary)]">{item}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="text-[var(--text-secondary)] mt-8">
+        Weighing software QA outsourcing against hiring? Our QA outsourcing services give you an outsourced QA team that already knows how to work with real platforms.
+      </p>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="py-12 md:py-16 bg-[var(--bg-secondary)]">
+    <div class="mx-auto max-w-4xl px-6">
+      <h2 class="text-3xl font-bold text-[var(--text-primary)] mb-10 text-center">How the QA Outsourcing Engagement Works</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        {steps.map((s, i) => (
+          <div class="text-center">
+            <div class="flex items-center justify-center w-12 h-12 rounded-full bg-[var(--color-primary-600)] text-white font-bold mx-auto mb-4">{i + 1}</div>
+            <h3 class="font-semibold text-[var(--text-primary)] mb-2">{s.title}</h3>
+            <p class="text-sm text-[var(--text-secondary)]">{s.text}</p>
+          </div>
+        ))}
+      </div>
+      <p class="mt-10 text-center">
+        <a href="/case-studies/ticketing-platform/" class="text-sm font-semibold text-[var(--color-primary-600)] hover:underline">See how we did it for a high-volume ticketing platform →</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Visibility -->
+  <section class="py-12 md:py-16">
+    <div class="mx-auto max-w-3xl px-6">
+      <h2 class="text-3xl font-bold text-[var(--text-primary)] mb-6 text-center">Outsource QA, Keep Full Visibility</h2>
+      <p class="text-[var(--text-secondary)] mb-4">
+        When you outsource QA, you shouldn't lose sight of it. You get access to the repo, results in your CI on every run, and a report per sprint. Tests live in your codebase, and they are yours.
+      </p>
+      <p class="text-[var(--text-secondary)]">
+        It's not a black box. If you ever want to take it back in-house, everything is already where your team can see it.
+      </p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-16 md:py-20 bg-[var(--color-primary-600)] text-white">
+    <div class="mx-auto max-w-2xl px-6 text-center">
+      <h2 class="text-2xl md:text-3xl font-bold mb-4">Ready to outsource your QA?</h2>
+      <p class="mb-8 opacity-95">Book a 30-min call and we'll figure out the right engagement for your team.</p>
+      <a href={calendly} target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-6 py-3 bg-white text-[var(--color-primary-600)] font-semibold rounded-lg hover:bg-[var(--bg)] transition-colors">
+        Book a call
+      </a>
+    </div>
+  </section>
+
+  <Footer slot="footer" />
+</BaseLayout>

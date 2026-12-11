@@ -16,10 +16,10 @@ const services = [
   { name: 'Custom Software & Integrations', serviceType: 'Software development', description: 'Bespoke systems, APIs, integrations (ERP, CRM, legacy) and payments with Stripe.' },
   { name: 'Embedded Analytics & BI', serviceType: 'Business intelligence', description: 'Dashboards inside your product with per-customer isolation (Apache Superset, BigQuery) and automated reports.' },
   { name: 'QA Automation & Release Confidence', serviceType: 'Quality assurance', description: 'Testing from zero, E2E with Playwright and post-deploy quality gates.' },
-  { name: 'QA & Release Risk Audit', serviceType: 'Quality assurance', description: '5–7 business days. Review of test suite, pipeline and uncovered critical flows. Risk map + prioritized test plan. USD 1,200, credited toward Critical Flows Suite.' },
-  { name: 'Critical Flows Suite', serviceType: 'Quality assurance', description: '3–4 weeks. Playwright E2E for 3–5 critical flows, wired into CI as a quality gate. USD 2,000.' },
-  { name: 'QA Retainer', serviceType: 'Quality assurance', description: 'Suite maintenance, flakiness control and new-feature tests. Up to 40 hours/month. USD 1,200/mo.' },
-  { name: 'Contractor', serviceType: 'Software development', description: 'Development and/or QA, part-time or full-time. USD 25/h.' },
+  { name: 'QA & Release Risk Audit', serviceType: 'Quality assurance', description: '5–7 business days. Review of test suite, pipeline and uncovered critical flows. Risk map + prioritized test plan, credited toward Critical Flows Suite.' },
+  { name: 'Critical Flows Suite', serviceType: 'Quality assurance', description: '3–4 weeks. Playwright E2E for 3–5 critical flows, wired into CI as a quality gate.' },
+  { name: 'QA Retainer', serviceType: 'Quality assurance', description: 'Suite maintenance, flakiness control and new-feature tests. Up to 40 hours/month.' },
+  { name: 'Contractor', serviceType: 'Software development', description: 'Development and/or QA, part-time or full-time.' },
   { name: 'Custom Software Development', serviceType: 'Software development', description: 'Full-stack web applications built to spec. React, Next.js, Node, Laravel. Price upon scoping.' },
   { name: 'Applied AI', serviceType: 'Artificial intelligence', description: 'Data agents, assistants and document parsing, only when they add real value.' },
 ];
@@ -157,6 +157,7 @@ const services = [
             A testing strategy from zero: E2E with Playwright, backend integration tests, and post-deploy quality gates — so releases go from days to minutes.
           </p>
           <a href="/case-studies/ticketing-platform/" class="text-sm font-semibold text-[var(--color-primary-600)] hover:underline">See the ticketing platform →</a>
+          <a href="/services/qa-outsourcing/" class="block mt-2 text-sm font-semibold text-[var(--color-primary-600)] hover:underline">See QA Outsourcing →</a>
         </div>
       </div>
     </div>
@@ -173,7 +174,7 @@ const services = [
           <p class="text-sm text-[var(--text-secondary)] mb-4">
             5–7 business days. Review of your test suite, pipeline and uncovered critical flows. Risk map and prioritized test plan — credited toward the Critical Flows Suite.
           </p>
-          <p class="text-sm font-semibold text-[var(--color-primary-600)]">USD 1,200</p>
+          <a href="/services/qa-outsourcing/" class="text-sm font-semibold text-[var(--color-primary-600)] hover:underline">See QA Outsourcing →</a>
         </div>
         <div class="p-6 border border-[var(--border)] rounded-lg">
           <Icon name="shield-check" class="mb-4" />
@@ -181,7 +182,7 @@ const services = [
           <p class="text-sm text-[var(--text-secondary)] mb-4">
             3–4 weeks. Playwright E2E for 3–5 revenue-critical flows, wired into your CI as a quality gate so every deploy is verified.
           </p>
-          <p class="text-sm font-semibold text-[var(--color-primary-600)]">USD 2,000</p>
+          <a href="/services/qa-outsourcing/" class="text-sm font-semibold text-[var(--color-primary-600)] hover:underline">See QA Outsourcing →</a>
         </div>
         <div class="p-6 border border-[var(--border)] rounded-lg">
           <Icon name="shield-check" class="mb-4" />
@@ -189,7 +190,7 @@ const services = [
           <p class="text-sm text-[var(--text-secondary)] mb-4">
             Suite maintenance, flakiness control and tests for every new feature. Up to 40 hours per month.
           </p>
-          <p class="text-sm font-semibold text-[var(--color-primary-600)]">USD 1,200/mo</p>
+          <a href="/services/qa-outsourcing/" class="text-sm font-semibold text-[var(--color-primary-600)] hover:underline">See QA Outsourcing →</a>
         </div>
         <div class="p-6 border border-[var(--border)] rounded-lg">
           <Icon name="shield-check" class="mb-4" />
@@ -197,9 +198,10 @@ const services = [
           <p class="text-sm text-[var(--text-secondary)] mb-4">
             Development and/or QA, part-time or full-time — scale up or down as needed.
           </p>
-          <p class="text-sm font-semibold text-[var(--color-primary-600)]">USD 25/h</p>
+          <a href="/services/qa-outsourcing/" class="text-sm font-semibold text-[var(--color-primary-600)] hover:underline">See QA Outsourcing →</a>
         </div>
       </div>
+
     </div>
   </section>
 
