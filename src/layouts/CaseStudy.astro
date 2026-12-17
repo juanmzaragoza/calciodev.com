@@ -6,6 +6,8 @@ import Footer from '../components/layout/Footer.astro';
 import JsonLd from '../components/seo/JsonLd.astro';
 import Breadcrumbs from '../components/seo/Breadcrumbs.astro';
 import { Image } from 'astro:assets';
+import ImagePlaceholder from '../components/ui/ImagePlaceholder.astro';
+import { getDiagram } from '../components/case-studies/diagrams';
 
 interface Props {
   caseStudy: CollectionEntry<'case-studies'>;
@@ -28,6 +30,9 @@ const {
 
 const siteUrl = Astro.site?.toString() ?? 'https://astro-seo-theme.vercel.app';
 const articleUrl = new URL(Astro.url.pathname, siteUrl).toString();
+const isEs = Astro.url.pathname.startsWith('/es/');
+const diagram = getDiagram(caseStudy.id.split('/').pop()!);
+const schemaImages = [heroImage, diagram].flatMap((img) => (img ? [new URL(img.src, siteUrl).toString()] : []));
 ---
 
 <BaseLayout
@@ -45,7 +50,7 @@ const articleUrl = new URL(Astro.url.pathname, siteUrl).toString();
         url: articleUrl,
         datePublished: pubDate.toISOString(),
         dateModified: updatedDate?.toISOString(),
-        image: heroImage ? new URL(heroImage.src, siteUrl).toString() : undefined,
+        image: schemaImages.length ? schemaImages : undefined,
         author: { name: 'CALCIO' },
         publisher: { name: 'CALCIO' },
       }}
@@ -107,6 +112,18 @@ const articleUrl = new URL(Astro.url.pathname, siteUrl).toString();
         </div>
       </section>
     )}
+
+    <!-- Hero image -->
+    <ImagePlaceholder
+      aspect="aspect-video"
+      label={isEs ? 'Portada del caso / mockup de producto' : 'Case Study Hero / Product Mockup'}
+      filename="/images/case-study-hero.webp"
+      src={heroImage}
+      alt={title}
+      sizes="(min-width: 1024px) 976px, 100vw"
+      priority
+      class="mb-16"
+    />
 
     <!-- Testimonial Section -->
     {testimonial && (

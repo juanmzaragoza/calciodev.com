@@ -20,6 +20,8 @@ tags: ['applied ai', 'data engineering', 'bigquery', 'automation', 'veterinary']
 draft: false
 ---
 
+import ArchitectureDiagram from '../../../components/case-studies/ArchitectureDiagram.astro';
+
 ## Context
 
 IVEE, a veterinary company, held years of clinical histories — but they were locked inside PDFs exported from several different systems, in formats nobody could analyze at scale.
@@ -33,6 +35,8 @@ The information existed, but it was unusable: every source system produced a dif
 - Built a **Cloud Function that triggers on every PDF upload**, so new documents are processed automatically.
 - Wrote a **modular parser with a format-specific module per source system**, so each PDF layout is handled correctly.
 - Loaded the extracted, structured data into **BigQuery** and built **dashboards** on top of it.
+
+<ArchitectureDiagram slug="ivee" alt="IVEE Clinical History PDF Extraction and BigQuery Analytics Pipeline Diagram" />
 
 ## Result
 

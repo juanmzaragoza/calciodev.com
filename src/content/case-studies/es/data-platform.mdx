@@ -20,6 +20,8 @@ tags: ['analytics embebido', 'nestjs', 'superset', 'multi-cliente', 'bi']
 draft: false
 ---
 
+import ArchitectureDiagram from '../../../components/case-studies/ArchitectureDiagram.astro';
+
 ## Contexto
 
 Datakimia es una empresa de SaaS B2B que ofrece analítica operativa a cada uno de sus clientes. A medida que la plataforma creció, se volvieron urgentes dos problemas: el aislamiento de datos entre clientes a escala, y un fork personalizado de Apache Superset que se quedaba cada vez más atrás respecto al upstream.
@@ -47,6 +49,8 @@ Trabajamos en dos líneas en paralelo.
 - Integración de ~4.400 archivos a través de tres versiones mayores: Superset 4.1 → 5.x → 6.1
 - Se detectaron 3 funciones sin cobertura de tests en el upstream que se habrían roto en producción sin que nadie se diera cuenta
 - Se llegó a la versión actual del upstream con toda la funcionalidad propia intacta
+
+<ArchitectureDiagram slug="data-platform" alt="Diagrama de arquitectura de la plataforma de datos B2B multi-tenant de Datakimia" />
 
 ## Resultado
 

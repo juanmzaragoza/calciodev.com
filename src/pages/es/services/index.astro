@@ -3,7 +3,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Header from '../../../components/layout/Header.astro';
 import Footer from '../../../components/layout/Footer.astro';
 import JsonLd from '../../../components/seo/JsonLd.astro';
-import Icon from '../../../components/ui/Icon.astro';
+import ImagePlaceholder from '../../../components/ui/ImagePlaceholder.astro';
 
 const title = 'Servicios de Test Automation — CALCIO DEV';
 const description = 'Servicios de test automation: auditorías QA, suites de flujos críticos y retainer de QA dedicado para equipos de software. Más releases, menos bugs.';
@@ -23,6 +23,73 @@ const services = [
   { name: 'Desarrollo de Software a Medida', serviceType: 'Desarrollo de software', description: 'Aplicaciones web full-stack a medida. React, Next.js, Node.js, Laravel. Precio definido tras scoping.' },
   { name: 'IA Aplicada', serviceType: 'Inteligencia artificial', description: 'Agentes de datos, asistentes y parsing de documentos, solo cuando agregan valor real.' },
 ];
+
+const pillars = [
+  {
+    id: 'qa',
+    category: 'Testear',
+    title: 'Test Automation & QA',
+    text: 'QA confiable sin contratar a tiempo completo: de una auditoría puntual a cobertura continua.',
+    image: '/images/services-qa.webp',
+    src: ciPipelineImage,
+    alt: 'Panel del pipeline de CI/CD y el test runner de Playwright',
+    imageLabel: 'Visual de test automation',
+    tags: ['Release Risk Audit (5–7d) · USD 1.200', 'Critical Flows Suite (3–4 sem) · USD 2.000', 'QA Retainer · USD 1.200/mes', 'Contractor integrado · USD 25/h'],
+    items: [
+      { title: 'Automatización de QA & Confianza en Releases', text: 'E2E con Playwright, tests de integración y gates post-deploy.', href: '/es/case-studies/ticketing-platform/', link: 'Ver la plataforma de ticketing →' },
+    ],
+    cta: { label: 'Ver cada modalidad (en inglés) →', href: '/services/qa-outsourcing/' },
+  },
+  {
+    id: 'build',
+    category: 'Build (Construir)',
+    title: 'Build & Rescate de Proyectos',
+    text: 'Software trabado o desde cero. El código y las cuentas quedan tuyos.',
+    image: '/images/services-build.webp',
+    src: projectRescueImage,
+    alt: 'Panel de rescate de proyectos y estabilización de código',
+    imageLabel: 'Visual de rescate de proyectos',
+    items: [
+      { title: 'Rescate de Proyectos', text: 'Retomamos software trabado, recuperamos código y cuentas, y lo publicamos.', href: '/es/case-studies/listing-los-cabos/', link: 'Ver Listing Los Cabos →' },
+      { title: 'Software a Medida & Integraciones', text: 'APIs, integraciones con ERP, CRM y legacy, y pagos con Stripe.', href: '/es/case-studies/listing-los-cabos/', link: 'Ver un rescate + build →' },
+      { title: 'Desarrollo de Software a Medida', text: 'React, Next.js, Node.js, Laravel. Precio tras una llamada de scoping.' },
+    ],
+    cta: { label: 'Reservar llamada de scoping →', href: 'https://calendly.com/juanmanuelzaragoza/30min' },
+  },
+  {
+    id: 'connect',
+    category: 'Connect (Conectar)',
+    title: 'Conectar & IA Aplicada',
+    text: 'Conectamos lo que ya usás, con IA solo donde suma.',
+    image: '/images/services-connect.webp',
+    src: integrationsImage,
+    alt: 'Diagrama de automatización de APIs e integraciones con IA',
+    imageLabel: 'Visual de integraciones y flujos de datos',
+    items: [
+      { title: 'Automatización & Integraciones', text: 'Conectores, Apps Script y bots que reemplazan reportes manuales.', href: '/es/case-studies/new-condal/', link: 'Ver New Condal →' },
+      { title: 'IA Aplicada', text: 'Agentes de datos y parsing de documentos, solo cuando suman.', href: '/es/case-studies/ivee/', link: 'Ver IVEE →' },
+    ],
+    cta: { label: 'Hablemos de tus procesos →', href: '/es/contact/' },
+  },
+  {
+    id: 'clarify',
+    category: 'Clarify (Aclarar)',
+    title: 'Aclarar & BI Embebido',
+    text: 'Convertimos los datos de tu producto en respuestas para tus clientes.',
+    image: '/images/services-clarify.webp',
+    src: embeddedBiImage,
+    alt: 'Dashboard de BI embebido multi-tenant',
+    imageLabel: 'Visual de dashboard embebido',
+    items: [
+      { title: 'Analytics Embebido & BI', text: 'Dashboards por cliente con Superset y BigQuery, y reportes automáticos.', href: '/es/case-studies/data-platform/', link: 'Ver la plataforma de datos →' },
+    ],
+    cta: { label: 'Hablemos de tus datos →', href: '/es/contact/' },
+  },
+];
+import ciPipelineImage from '../../../assets/site/ci-pipeline-playwright-dashboard.jpg';
+import projectRescueImage from '../../../assets/site/project-rescue-dashboard.jpg';
+import integrationsImage from '../../../assets/site/api-ai-integrations-dashboard.jpg';
+import embeddedBiImage from '../../../assets/site/embedded-bi-dashboard.jpg';
 ---
 
 <BaseLayout title={title} description={description} appendSiteName={false}>
@@ -44,164 +111,94 @@ const services = [
   </Fragment>
   <Header slot="header" />
 
-  <!-- Hero -->
-  <section class="bg-[var(--bg)] pt-20 pb-12 md:pt-28 md:pb-16">
-    <div class="mx-auto max-w-4xl px-6 text-center">
-      <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-[var(--text-primary)] mb-6">
-        QA Automation y Servicios de Desarrollo de Software
-      </h1>
-      <p class="text-lg text-[var(--text-secondary)] max-w-2xl mx-auto">
-        CALCIO construye software y automatiza pruebas para equipos en crecimiento. Rescatamos proyectos incompletos, auditamos deuda técnica y nos aseguramos de que los releases dejen de ser una apuesta.
-      </p>
-    </div>
-  </section>
-
-  <!-- Anchor: Audit -->
-  <section class="py-12 md:py-16">
-    <div class="mx-auto max-w-4xl px-6">
-      <div class="border-2 border-[var(--color-primary-600)] rounded-lg p-8 md:p-10">
-        <span class="text-xs font-semibold uppercase tracking-wide text-[var(--color-primary-600)]">Empezá acá</span>
-        <h2 class="text-2xl md:text-3xl font-bold text-[var(--text-primary)] mt-2 mb-4">
+  <!-- Hero + Audit -->
+  <section class="bg-[#0d0d0d] py-14 md:py-20">
+    <div class="mx-auto max-w-6xl px-6 grid gap-10 lg:grid-cols-12 lg:items-center">
+      <div class="lg:col-span-7">
+        <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-white mb-6">
+          QA Automation y Servicios de Desarrollo de Software
+        </h1>
+        <p class="text-lg md:text-xl text-white/75 max-w-xl">
+          CALCIO construye software y automatiza pruebas para equipos en crecimiento. Rescatamos proyectos incompletos, auditamos deuda técnica y nos aseguramos de que los releases dejen de ser una apuesta.
+        </p>
+      </div>
+      <div class="lg:col-span-5">
+        <div class="border-2 border-[var(--color-primary-600)] rounded-lg bg-white/5 p-6 md:p-8">
+        <span class="text-xs font-semibold uppercase tracking-wide text-[var(--color-primary-400)]">Empezá acá</span>
+        <h2 class="text-xl md:text-2xl font-bold text-white mt-2 mb-4">
           Auditoría de Arquitectura & Deuda Técnica
         </h2>
-        <p class="text-[var(--text-secondary)] mb-6 max-w-2xl">
+        <p class="text-sm text-white/75 mb-6">
           Dos semanas, alcance fijo. Revisamos arquitectura, seguridad, tests, CI/CD, dependencias, escalabilidad y multi-tenancy, y te entregamos un roadmap priorizado. USD 1.000–2.000.
         </p>
         <div class="flex flex-col sm:flex-row gap-3">
           <a href="/es/audit/" class="inline-flex items-center justify-center px-5 py-2.5 bg-[var(--color-primary-600)] text-white font-semibold rounded-lg hover:bg-[var(--color-primary-700)] transition-colors">
             Ver la Auditoría
           </a>
-          <a href="/es/case-studies/data-platform/" class="inline-flex items-center justify-center px-5 py-2.5 border border-[var(--border)] text-[var(--text-primary)] font-semibold rounded-lg hover:bg-[var(--bg-secondary)] transition-colors">
+          <a href="/es/case-studies/data-platform/" class="inline-flex items-center justify-center px-5 py-2.5 border border-white/20 text-white font-semibold rounded-lg hover:bg-white/10 transition-colors">
             Caso relacionado →
           </a>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- Build -->
-  <section class="py-12 md:py-16 bg-[var(--bg-secondary)]">
-    <div class="mx-auto max-w-4xl px-6">
-      <h2 class="text-sm font-bold uppercase tracking-wide text-[var(--color-primary-600)] mb-8">Build (Construir)</h2>
-      <div class="grid md:grid-cols-2 gap-8">
-        <div class="p-6 border border-[var(--border)] rounded-lg bg-[var(--bg)]">
-          <Icon name="life-buoy" class="mb-4" />
-          <h3 class="text-xl font-bold text-[var(--text-primary)] mb-3">Rescate de Proyectos</h3>
-          <p class="text-sm text-[var(--text-secondary)] mb-4">
-            Tomamos software a medio hacer o abandonado, recuperamos la propiedad del código y las cuentas, y lo llevamos a producción. Terminás siendo dueño de lo que hace funcionar tu negocio.
-          </p>
-          <a href="/es/case-studies/listing-los-cabos/" class="text-sm font-semibold text-[var(--color-primary-600)] hover:underline">Ver Listing Los Cabos →</a>
-        </div>
-        <div class="p-6 border border-[var(--border)] rounded-lg bg-[var(--bg)]">
-          <Icon name="code" class="mb-4" />
-          <h3 class="text-xl font-bold text-[var(--text-primary)] mb-3">Software a Medida & Integraciones</h3>
-          <p class="text-sm text-[var(--text-secondary)] mb-4">
-            Sistemas hechos a medida, APIs e integraciones con las herramientas que ya usás (ERP, CRM, legacy). Pagos y suscripciones con Stripe.
-          </p>
-          <a href="/es/case-studies/listing-los-cabos/" class="text-sm font-semibold text-[var(--color-primary-600)] hover:underline">Ver un rescate + build →</a>
-        </div>
-        <div class="p-6 border border-[var(--border)] rounded-lg bg-[var(--bg)]">
-          <Icon name="code" class="mb-4" />
-          <h3 class="text-xl font-bold text-[var(--text-primary)] mb-3">Desarrollo de Software a Medida</h3>
-          <p class="text-sm text-[var(--text-secondary)] mb-4">
-            Aplicaciones web full-stack a medida. React, Next.js, Node.js, Laravel. Precio definido tras una llamada de scoping.
-          </p>
-          <a href="https://calendly.com/juanmanuelzaragoza/30min" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-[var(--color-primary-600)] hover:underline">Reservar llamada de scoping →</a>
-        </div>
       </div>
     </div>
   </section>
 
-  <!-- Connect -->
-  <section class="py-12 md:py-16">
-    <div class="mx-auto max-w-4xl px-6">
-      <h2 class="text-sm font-bold uppercase tracking-wide text-[var(--color-primary-600)] mb-8">Connect (Conectar)</h2>
-      <div class="grid md:grid-cols-2 gap-8">
-        <div class="p-6 border border-[var(--border)] rounded-lg">
-          <Icon name="workflow" class="mb-4" />
-          <h3 class="text-xl font-bold text-[var(--text-primary)] mb-3">Automatización & Integraciones</h3>
-          <p class="text-sm text-[var(--text-secondary)] mb-4">
-            Procesos que se ejecutan solos: conectores a medida, Apps Script, bots de WhatsApp y Manychat, y flujos de datos que reemplazan el reporte que alguien arma a mano cada mes.
-          </p>
-          <a href="/es/case-studies/new-condal/" class="text-sm font-semibold text-[var(--color-primary-600)] hover:underline">Ver New Condal →</a>
+  <!-- Pillars (zig-zag) -->
+  {pillars.map((pillar, i) => (
+    <section id={pillar.id} class:list={['scroll-mt-24 py-12 md:py-14', i % 2 === 1 && 'bg-[var(--bg-secondary)]']}>
+      <div class="mx-auto max-w-6xl px-6 grid gap-12 lg:grid-cols-12 lg:items-center">
+        <div class:list={['lg:col-span-6', i % 2 === 1 && 'lg:order-2']}>
+          <p class="text-sm font-bold uppercase tracking-wide text-[var(--color-primary-600)] mb-2">{pillar.category}</p>
+          <h2 class="text-2xl font-bold text-[var(--text-primary)] mb-3">{pillar.title}</h2>
+          <p class="text-sm text-[var(--text-secondary)] mb-5">{pillar.text}</p>
+          {'tags' in pillar && (
+            <ul class="flex flex-wrap gap-2 mb-5">
+              {pillar.tags?.map((tag) => (
+                <li>
+                  <h3 class="text-xs font-medium">
+                    <a href="/services/qa-outsourcing/" hreflang="en" class="block rounded-full border border-[var(--border)] px-3 py-1 text-[var(--text-primary)] transition-colors hover:border-[var(--color-primary-600)] hover:text-[var(--color-primary-600)]">{tag}</a>
+                  </h3>
+                </li>
+              ))}
+            </ul>
+          )}
+          <ul class="space-y-3 mb-6">
+            {pillar.items.map((item) => (
+              <li class="border-l-2 border-[var(--border)] pl-4">
+                <div class="flex flex-wrap items-baseline justify-between gap-x-3">
+                  <h3 class="text-sm font-semibold text-[var(--text-primary)]">{item.title}</h3>
+                  {'href' in item && (
+                    <a href={item.href} class="text-xs font-semibold text-[var(--color-primary-600)] hover:underline">{item.link}</a>
+                  )}
+                </div>
+                <p class="text-sm text-[var(--text-secondary)]">{item.text}</p>
+              </li>
+            ))}
+          </ul>
+          <a
+            href={pillar.cta.href}
+            target={pillar.cta.href.startsWith('http') ? '_blank' : undefined}
+            rel={pillar.cta.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+            class="inline-flex items-center justify-center px-5 py-2 text-sm border border-[var(--color-primary-600)] text-[var(--color-primary-600)] font-semibold rounded-lg hover:bg-[var(--color-primary-600)]/10 transition-colors"
+          >
+            {pillar.cta.label}
+          </a>
         </div>
-        <div class="p-6 border border-[var(--border)] rounded-lg">
-          <Icon name="sparkles" class="mb-4" />
-          <h3 class="text-xl font-bold text-[var(--text-primary)] mb-3">IA Aplicada</h3>
-          <p class="text-sm text-[var(--text-secondary)] mb-4">
-            Solo cuando agrega valor real: agentes de datos, asistentes y parsing de documentos que convierte PDFs que nadie podía analizar en datos estructurados y consultables.
-          </p>
-          <a href="/es/case-studies/ivee/" class="text-sm font-semibold text-[var(--color-primary-600)] hover:underline">Ver IVEE →</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Clarify -->
-  <section class="py-12 md:py-16 bg-[var(--bg-secondary)]">
-    <div class="mx-auto max-w-4xl px-6">
-      <h2 class="text-sm font-bold uppercase tracking-wide text-[var(--color-primary-600)] mb-8">Clarify (Aclarar)</h2>
-      <div class="grid md:grid-cols-2 gap-8">
-        <div class="p-6 border border-[var(--border)] rounded-lg bg-[var(--bg)]">
-          <Icon name="bar-chart-3" class="mb-4" />
-          <h3 class="text-xl font-bold text-[var(--text-primary)] mb-3">Analytics Embebido & BI</h3>
-          <p class="text-sm text-[var(--text-secondary)] mb-4">
-            Dashboards dentro de tu producto, con aislamiento por cliente para que cada uno vea solo sus datos. Apache Superset, BigQuery y reportes automatizados.
-          </p>
-          <a href="/es/case-studies/data-platform/" class="text-sm font-semibold text-[var(--color-primary-600)] hover:underline">Ver la plataforma de datos →</a>
-        </div>
-        <div class="p-6 border border-[var(--border)] rounded-lg bg-[var(--bg)]">
-          <Icon name="shield-check" class="mb-4" />
-          <h3 class="text-xl font-bold text-[var(--text-primary)] mb-3">Automatización de QA & Confianza en Releases</h3>
-          <p class="text-sm text-[var(--text-secondary)] mb-4">
-            Una estrategia de testing desde cero: E2E con Playwright, tests de integración backend y gates de calidad post-deploy — para que los releases pasen de días a minutos.
-          </p>
-          <a href="/es/case-studies/ticketing-platform/" class="text-sm font-semibold text-[var(--color-primary-600)] hover:underline">Ver la plataforma de ticketing →</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Testear -->
-  <section class="py-12 md:py-16">
-    <div class="mx-auto max-w-4xl px-6">
-      <h2 class="text-sm font-bold uppercase tracking-wide text-[var(--color-primary-600)] mb-8">Testear</h2>
-      <div class="grid md:grid-cols-2 gap-8">
-        <div class="p-6 border border-[var(--border)] rounded-lg">
-          <Icon name="shield-check" class="mb-4" />
-          <h3 class="text-xl font-bold text-[var(--text-primary)] mb-3">Auditoría QA y Riesgo de Release</h3>
-          <p class="text-sm text-[var(--text-secondary)] mb-4">
-            5 a 7 días hábiles. Revisión de suite, pipeline y flujos críticos sin cobertura. Mapa de riesgos y plan priorizado — se acredita si contratan la suite.
-          </p>
-          <p class="text-sm font-semibold text-[var(--color-primary-600)]">USD 1.200</p>
-        </div>
-        <div class="p-6 border border-[var(--border)] rounded-lg">
-          <Icon name="shield-check" class="mb-4" />
-          <h3 class="text-xl font-bold text-[var(--text-primary)] mb-3">Critical Flows Suite</h3>
-          <p class="text-sm text-[var(--text-secondary)] mb-4">
-            3 a 4 semanas. Suite Playwright de 3 a 5 flujos críticos, integrada al CI como quality gate para verificar cada deploy.
-          </p>
-          <p class="text-sm font-semibold text-[var(--color-primary-600)]">USD 2.000</p>
-        </div>
-        <div class="p-6 border border-[var(--border)] rounded-lg">
-          <Icon name="shield-check" class="mb-4" />
-          <h3 class="text-xl font-bold text-[var(--text-primary)] mb-3">QA Retainer</h3>
-          <p class="text-sm text-[var(--text-secondary)] mb-4">
-            Mantenimiento de la suite, control de flakiness y tests para cada nueva feature. Hasta 40 horas por mes.
-          </p>
-          <p class="text-sm font-semibold text-[var(--color-primary-600)]">USD 1.200/mes</p>
-        </div>
-        <div class="p-6 border border-[var(--border)] rounded-lg">
-          <Icon name="shield-check" class="mb-4" />
-          <h3 class="text-xl font-bold text-[var(--text-primary)] mb-3">Contractor</h3>
-          <p class="text-sm text-[var(--text-secondary)] mb-4">
-            Desarrollo y/o QA, part-time o full-time — escalás según necesidad.
-          </p>
-          <p class="text-sm font-semibold text-[var(--color-primary-600)]">USD 25/h</p>
+        <div class:list={['lg:col-span-6', i % 2 === 1 && 'lg:order-1']}>
+          <ImagePlaceholder
+            aspect="aspect-[16/10]"
+            label={pillar.imageLabel}
+            filename={pillar.image}
+            src={'src' in pillar ? pillar.src : undefined}
+            alt={'alt' in pillar ? pillar.alt : undefined}
+            sizes="(min-width: 1024px) 480px, 100vw"
+            priority={i === 0}
+          />
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  ))}
 
   <!-- CTA -->
   <section class="py-16 md:py-20 bg-[var(--color-primary-600)] text-white">

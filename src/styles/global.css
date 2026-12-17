@@ -3,6 +3,9 @@
 
 @plugin '@tailwindcss/typography';
 
+/* dark: utilities follow the .dark class set by the theme toggle */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* Geist Sans — Regular, Medium, Bold */
 @font-face {
   font-family: 'Geist Sans';

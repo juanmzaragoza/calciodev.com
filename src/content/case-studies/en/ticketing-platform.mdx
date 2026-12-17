@@ -19,6 +19,8 @@ tags: ['qa automation', 'playwright', 'testing', 'payments', 'release confidence
 draft: false
 ---
 
+import ArchitectureDiagram from '../../../components/case-studies/ArchitectureDiagram.astro';
+
 ## Context
 
 Viventa, a high-volume ticketing platform in Spain, needed to ship faster without breaking the flows their revenue depends on — ticket purchase, coupons, check-in, and ticket resending.
@@ -35,6 +37,8 @@ Viventa, a high-volume ticketing platform in Spain, needed to ship faster withou
 - Added a **post-deploy quality gate** that runs the critical tests after every deployment.
 - Tested **three payment gateways end to end**, including 3DS authentication, across three browsers.
 - Embedded analytics with per-seller filtering so the business could see its own numbers.
+
+<ArchitectureDiagram slug="ticketing-platform" alt="Viventa Ticketing Test Automation and Quality Gate Architecture Diagram" />
 
 ## Result
 

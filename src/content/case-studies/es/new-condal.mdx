@@ -20,6 +20,8 @@ tags: ['automatización', 'apps script', 'looker studio', 'marketing', 'integrac
 draft: false
 ---
 
+import ArchitectureDiagram from '../../../components/case-studies/ArchitectureDiagram.astro';
+
 ## Contexto
 
 New Condal es una agencia de marketing digital en Barcelona. Cada mes, los datos de las cuentas de Google Business Profile de varios clientes había que juntarlos a mano para armar reportes.
@@ -32,6 +34,8 @@ El reporte funcionaba, pero dependía de que alguien juntara manualmente los dat
 
 - Construimos un **conector a medida en Apps Script** que extrae datos de Google Business Profile (reseñas, calificaciones, visibilidad) de múltiples cuentas.
 - Llevamos esos datos a **dashboards de Looker Studio** que convierten los números crudos en insights que los clientes leen directamente.
+
+<ArchitectureDiagram slug="new-condal" alt="Diagrama del pipeline de reportes automáticos de New Condal" />
 
 ## Resultado
 

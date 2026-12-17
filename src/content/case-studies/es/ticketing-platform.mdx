@@ -20,6 +20,8 @@ tags: ['qa automation', 'playwright', 'testing', 'pagos', 'releases']
 draft: false
 ---
 
+import ArchitectureDiagram from '../../../components/case-studies/ArchitectureDiagram.astro';
+
 ## Contexto
 
 Viventa, una plataforma de venta de entradas en España, necesitaba hacer ship más rápido sin romper los flujos de los que depende su facturación — compra de entradas, cupones, check-in y reenvío de entradas.
@@ -36,6 +38,8 @@ Viventa, una plataforma de venta de entradas en España, necesitaba hacer ship m
 - Agregamos un **gate de calidad post-deploy** que corre los tests críticos después de cada deploy.
 - Testeamos **tres pasarelas de pago de punta a punta**, con autenticación 3DS, en tres navegadores.
 - Sumamos analytics embebido con filtro por vendedor para que el negocio viera sus propios números.
+
+<ArchitectureDiagram slug="ticketing-platform" alt="Diagrama de arquitectura de automatización de tests y quality gate de Viventa" />
 
 ## Resultado
 

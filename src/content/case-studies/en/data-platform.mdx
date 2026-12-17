@@ -20,6 +20,8 @@ tags: ['embedded analytics', 'nestjs', 'superset', 'multi-tenant', 'bi']
 draft: false
 ---
 
+import ArchitectureDiagram from '../../../components/case-studies/ArchitectureDiagram.astro';
+
 ## Context
 
 Datakimia is a B2B SaaS company that gives each of its clients access to their own operational analytics. As the platform grew, two problems became urgent: multi-tenant data isolation at scale, and a heavily customized Apache Superset fork that was falling further behind the upstream releases.
@@ -47,6 +49,8 @@ We worked on two tracks in parallel.
 - Merged ~4,400 files across three major versions: Superset 4.1 → 5.x → 6.1
 - Caught 3 features with no upstream test coverage that would have broken silently in production
 - Reached the current upstream release with all custom functionality intact
+
+<ArchitectureDiagram slug="data-platform" alt="Datakimia Multi-Tenant B2B Data Platform Architecture Diagram" />
 
 ## Result
 

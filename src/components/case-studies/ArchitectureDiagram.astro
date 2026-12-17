@@ -1,0 +1,26 @@
+---
+import { Image } from 'astro:assets';
+import { getDiagram } from './diagrams';
+
+interface Props {
+  /** Case study slug, shared by the EN and ES versions */
+  slug: string;
+  alt: string;
+}
+
+const { slug, alt } = Astro.props;
+const image = getDiagram(slug);
+if (!image) throw new Error(`Missing architecture diagram for case study "${slug}"`);
+---
+
+<figure class="not-prose mx-auto my-8">
+  <Image
+    src={image}
+    alt={alt}
+    widths={[480, 768, 1024, 1600]}
+    sizes="(min-width: 768px) 774px, 100vw"
+    loading="lazy"
+    decoding="async"
+    class="h-auto w-full rounded-2xl border border-neutral-200 dark:border-neutral-800 shadow-sm"
+  />
+</figure>

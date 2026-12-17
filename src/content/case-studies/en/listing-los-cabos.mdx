@@ -25,6 +25,8 @@ tags: ['project rescue', 'real estate', 'stripe', 'react', 'firebase']
 draft: false
 ---
 
+import ArchitectureDiagram from '../../../components/case-studies/ArchitectureDiagram.astro';
+
 ## Context
 
 Listing Los Cabos is a real estate platform in Mexico. When they came to us, the product had been inherited from previous developers — a React + Firebase application that was only half-built, with key features broken, including property upload and the map.
@@ -43,6 +45,8 @@ The deeper problem was ownership: **the client did not own their own source code
 - Moved all keys into environment variables and stood up a **new hosting environment under the client's exclusive control.**
 - Added authentication and monetization through **Stripe subscriptions** — three plans with active-listing limits (10 / 30 / 50) and a 60-day free trial.
 - Consolidated everything into **one codebase serving two brands/cities** — Los Cabos and Mexico City.
+
+<ArchitectureDiagram slug="listing-los-cabos" alt="Listing Los Cabos Unified Real Estate Platform Architecture Diagram" />
 
 ## Result
 

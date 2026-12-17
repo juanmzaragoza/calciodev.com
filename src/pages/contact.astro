@@ -33,43 +33,64 @@ const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://calciodev.
   </Fragment>
   <Header slot="header" />
 
-  <main class="mx-auto max-w-3xl px-6 py-20 md:py-28">
-    <div class="text-center mb-12">
-      <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-[var(--text-primary)] mb-6">
-        Let's talk about your systems
-      </h1>
-      <p class="text-lg text-[var(--text-secondary)]">
-        The best place to start is a 30-minute call. No pitch, no surprises — just a conversation about what's broken and what's possible.
-      </p>
-    </div>
+  <main class="mx-auto max-w-6xl px-6 py-16 md:py-24">
+    <div class="grid gap-12 lg:grid-cols-12 lg:items-start">
+      <div class="lg:col-span-5">
+        <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-[var(--text-primary)] mb-6">
+          Let's talk about your systems
+        </h1>
+        <p class="text-lg text-[var(--text-secondary)] mb-8">
+          The best place to start is a 30-minute call. No pitch, no surprises — just a conversation about what's broken and what's possible.
+        </p>
 
-    <!-- Primary: Calendly -->
-    <div class="border-2 border-[var(--color-primary-600)] rounded-lg p-8 text-center mb-8">
-      <h2 class="text-xl font-bold text-[var(--text-primary)] mb-2">Book a 30-min call</h2>
-      <p class="text-sm text-[var(--text-secondary)] mb-6">Pick a time that works for you. We'll come prepared.</p>
-      <a href="https://calendly.com/juanmanuelzaragoza/30min" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-6 py-3 bg-[var(--color-primary-600)] text-white font-semibold rounded-lg hover:bg-[var(--color-primary-700)] transition-colors">
-        Open the calendar
-      </a>
-    </div>
+        <div class="flex items-center gap-3 mb-8">
+          <img src="/juan-manuel-zaragoza.webp" alt="Juan Manuel Zaragoza" width="48" height="48" class="h-12 w-12 rounded-full object-cover border border-[var(--border)]" />
+          <p class="text-sm font-semibold text-[var(--text-primary)]">You'll talk directly with Juan Manuel</p>
+        </div>
 
-    <!-- Secondary options -->
-    <div class="grid sm:grid-cols-2 gap-6">
-      <div class="p-6 border border-[var(--border)] rounded-lg">
-        <h3 class="text-sm font-semibold uppercase tracking-wide text-[var(--text-tertiary)] mb-2">Email</h3>
-        <a href="mailto:hello@calciodev.com" class="text-lg font-semibold text-[var(--color-primary-600)] hover:underline">hello@calciodev.com</a>
-        <p class="text-sm text-[var(--text-secondary)] mt-2">We usually reply within a business day.</p>
+        <h2 class="text-lg font-bold text-[var(--text-primary)] mb-4">What happens on the 30-min call</h2>
+        <ol class="space-y-3 mb-8">
+            <li class="flex gap-3">
+              <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--color-primary-600)] text-xs font-bold text-white">1</span>
+              <span class="text-sm text-[var(--text-secondary)]">We review your current system and bottlenecks</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--color-primary-600)] text-xs font-bold text-white">2</span>
+              <span class="text-sm text-[var(--text-secondary)]">We tell you honestly if we can help</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--color-primary-600)] text-xs font-bold text-white">3</span>
+              <span class="text-sm text-[var(--text-secondary)]">You leave with concrete next steps — no pitch</span>
+            </li>
+        </ol>
+
+        <div class="border-t border-[var(--border)] pt-6 space-y-5">
+          <div>
+            <h3 class="text-sm font-semibold uppercase tracking-wide text-[var(--text-tertiary)] mb-1">Email</h3>
+            <a href="mailto:hello@calciodev.com" class="text-lg font-semibold text-[var(--color-primary-600)] hover:underline">hello@calciodev.com</a>
+            <p class="text-sm text-[var(--text-secondary)]">We usually reply within a business day.</p>
+          </div>
+          <div>
+            <h3 class="text-sm font-semibold uppercase tracking-wide text-[var(--text-tertiary)] mb-1">LinkedIn</h3>
+            <a href="https://www.linkedin.com/company/calcio-dev-llc" target="_blank" rel="noopener noreferrer" class="text-lg font-semibold text-[var(--color-primary-600)] hover:underline">CALCIO DEV LLC →</a>
+            <p class="text-sm text-[var(--text-secondary)]">Follow along or send a message.</p>
+          </div>
+          <p class="text-sm text-[var(--text-tertiary)]">We work in UTC-5, overlapping US business hours, in English and Spanish.</p>
+        </div>
       </div>
-      <div class="p-6 border border-[var(--border)] rounded-lg">
-        <h3 class="text-sm font-semibold uppercase tracking-wide text-[var(--text-tertiary)] mb-2">LinkedIn</h3>
-        <a href="https://www.linkedin.com/company/calcio-dev-llc" target="_blank" rel="noopener noreferrer" class="text-lg font-semibold text-[var(--color-primary-600)] hover:underline">CALCIO DEV LLC →</a>
-        <p class="text-sm text-[var(--text-secondary)] mt-2">Follow along or send a message.</p>
+
+      <!-- Calendar: replace the placeholder block with the embed iframe -->
+      <div class="lg:col-span-7 flex min-h-[520px] flex-col rounded-xl border-2 border-[var(--color-primary-600)] p-6 md:p-8">
+        <h2 class="text-xl font-bold text-[var(--text-primary)] mb-2">Book a 30-min call</h2>
+        <p class="text-sm text-[var(--text-secondary)] mb-6">Pick a time that works for you. We'll come prepared.</p>
+        <div class="flex flex-1 items-center justify-center rounded-xl border border-dashed border-neutral-300 dark:border-neutral-700 bg-neutral-100 dark:bg-neutral-900 p-6 text-center mb-6">
+          <p class="text-sm text-neutral-600 dark:text-neutral-400">Pick your time on our calendar using the button below.</p>
+        </div>
+        <a href="https://calendly.com/juanmanuelzaragoza/30min" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-6 py-3 bg-[var(--color-primary-600)] text-white font-semibold rounded-lg hover:bg-[var(--color-primary-700)] transition-colors">
+          Open the calendar
+        </a>
       </div>
     </div>
-
-    <!-- Working hours note -->
-    <p class="text-center text-sm text-[var(--text-tertiary)] mt-10">
-      We work in UTC-5, overlapping US business hours, in English and Spanish.
-    </p>
   </main>
 
   <Footer slot="footer" />

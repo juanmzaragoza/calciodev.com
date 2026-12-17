@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/layout/Header.astro';
 import Footer from '../../components/layout/Footer.astro';
 import JsonLd from '../../components/seo/JsonLd.astro';
-import Icon from '../../components/ui/Icon.astro';
+import ImagePlaceholder from '../../components/ui/ImagePlaceholder.astro';
 
 const title = 'Software Test Automation Services — CALCIO DEV';
 const description = 'Expert test automation services: QA audits, critical flow testing, and dedicated QA retainers for US software teams. Ship faster with confidence.';
@@ -24,6 +24,73 @@ const services = [
   { name: 'Custom Software Development', serviceType: 'Software development', description: 'Full-stack web applications built to spec. React, Next.js, Node, Laravel. Price upon scoping.' },
   { name: 'Applied AI', serviceType: 'Artificial intelligence', description: 'Data agents, assistants and document parsing, only when they add real value.' },
 ];
+
+const pillars = [
+  {
+    id: 'qa',
+    category: 'Test',
+    title: 'Test Automation & Quality Assurance',
+    text: '<strong>Software test automation services</strong> for US teams without a full-time QA hire, from one-time audits to ongoing <strong>automated software testing services</strong>.',
+    image: '/images/services-qa.webp',
+    src: ciPipelineImage,
+    alt: 'Automated CI/CD pipeline and Playwright test runner dashboard',
+    imageLabel: 'Test automation visual',
+    tags: ['Release Risk Audit (5–7d)', 'Critical Flows Suite (3–4w)', 'QA Retainer', 'Embedded Contractor'],
+    items: [
+      { title: 'QA Automation & Release Confidence', text: 'Playwright E2E, integration tests and post-deploy quality gates.', href: '/case-studies/ticketing-platform/', link: 'See the ticketing platform →' },
+    ],
+    cta: { label: 'See every engagement format →', href: '/services/qa-outsourcing/' },
+  },
+  {
+    id: 'build',
+    category: 'Build',
+    title: 'Build & Project Rescue',
+    text: 'Stalled software or a new build. You own the code and the accounts.',
+    image: '/images/services-build.webp',
+    src: projectRescueImage,
+    alt: 'Project rescue and codebase stabilization dashboard',
+    imageLabel: 'Project rescue visual',
+    items: [
+      { title: 'Project Rescue', text: 'Take over stalled software, recover code and accounts, ship it.', href: '/case-studies/listing-los-cabos/', link: 'See Listing Los Cabos →' },
+      { title: 'Custom Software & Integrations', text: 'APIs, ERP, CRM and legacy integrations, and Stripe payments.', href: '/case-studies/listing-los-cabos/', link: 'See a rescue + build →' },
+      { title: 'Custom Software Development', text: 'React, Next.js, Node.js, Laravel. Priced after a scoping call.' },
+    ],
+    cta: { label: 'Book a scoping call →', href: 'https://calendly.com/juanmanuelzaragoza/30min' },
+  },
+  {
+    id: 'connect',
+    category: 'Connect',
+    title: 'Connect & Applied AI',
+    text: 'Connect the tools you already use, with AI only where it adds value.',
+    image: '/images/services-connect.webp',
+    src: integrationsImage,
+    alt: 'API workflow automation and AI integrations architecture diagram',
+    imageLabel: 'Integrations and data flows visual',
+    items: [
+      { title: 'Automation & Integrations', text: 'Connectors, Apps Script and bots that replace manual reporting.', href: '/case-studies/new-condal/', link: 'See New Condal →' },
+      { title: 'Applied AI', text: 'Data agents and document parsing, only when they add real value.', href: '/case-studies/ivee/', link: 'See IVEE →' },
+    ],
+    cta: { label: 'Talk about your workflows →', href: '/contact/' },
+  },
+  {
+    id: 'clarify',
+    category: 'Clarify',
+    title: 'Clarify & Embedded BI',
+    text: 'Turn the data your product holds into answers your customers can see.',
+    image: '/images/services-clarify.webp',
+    src: embeddedBiImage,
+    alt: 'Embedded BI multi-tenant analytics dashboard',
+    imageLabel: 'Embedded dashboard visual',
+    items: [
+      { title: 'Embedded Analytics & BI', text: 'Per-customer dashboards on Superset and BigQuery, plus automated reports.', href: '/case-studies/data-platform/', link: 'See the data platform →' },
+    ],
+    cta: { label: 'Talk about your data →', href: '/contact/' },
+  },
+];
+import ciPipelineImage from '../../assets/site/ci-pipeline-playwright-dashboard.jpg';
+import projectRescueImage from '../../assets/site/project-rescue-dashboard.jpg';
+import integrationsImage from '../../assets/site/api-ai-integrations-dashboard.jpg';
+import embeddedBiImage from '../../assets/site/embedded-bi-dashboard.jpg';
 ---
 
 <BaseLayout title={title} description={description} appendSiteName={false}>
@@ -45,170 +112,94 @@ const services = [
   </Fragment>
   <Header slot="header" />
 
-  <!-- Hero -->
-  <section class="bg-[var(--bg)] pt-20 pb-12 md:pt-28 md:pb-16">
-    <div class="mx-auto max-w-4xl px-6 text-center">
-      <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-[var(--text-primary)] mb-6">
-        Software Test Automation Services & QA Solutions
-      </h1>
-      <p class="text-lg text-[var(--text-secondary)] max-w-2xl mx-auto">
-        Software development and QA automation for growing teams. We rescue half-built projects, audit technical debt, and make sure releases stop being a gamble.
-      </p>
-    </div>
-  </section>
-
-  <!-- Anchor: Audit -->
-  <section class="py-12 md:py-16">
-    <div class="mx-auto max-w-4xl px-6">
-      <div class="border-2 border-[var(--color-primary-600)] rounded-lg p-8 md:p-10">
-        <span class="text-xs font-semibold uppercase tracking-wide text-[var(--color-primary-600)]">Start here</span>
-        <h2 class="text-2xl md:text-3xl font-bold text-[var(--text-primary)] mt-2 mb-4">
+  <!-- Hero + Audit -->
+  <section class="bg-[#0d0d0d] py-14 md:py-20">
+    <div class="mx-auto max-w-6xl px-6 grid gap-10 lg:grid-cols-12 lg:items-center">
+      <div class="lg:col-span-7">
+        <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-white mb-6">
+          Software Test Automation Services & QA Solutions
+        </h1>
+        <p class="text-lg md:text-xl text-white/75 max-w-xl">
+          Software development and QA automation for growing teams. We rescue half-built projects, audit technical debt, and make sure releases stop being a gamble.
+        </p>
+      </div>
+      <div class="lg:col-span-5">
+        <div class="border-2 border-[var(--color-primary-600)] rounded-lg bg-white/5 p-6 md:p-8">
+        <span class="text-xs font-semibold uppercase tracking-wide text-[var(--color-primary-400)]">Start here</span>
+        <h2 class="text-xl md:text-2xl font-bold text-white mt-2 mb-4">
           Architecture & Technical Debt Audit
         </h2>
-        <p class="text-[var(--text-secondary)] mb-6 max-w-2xl">
+        <p class="text-sm text-white/75 mb-6">
           Two weeks, fixed scope. We review architecture, security, tests, CI/CD, dependencies, scalability and multi-tenancy, and hand you a prioritized roadmap. USD 1,000–2,000.
         </p>
         <div class="flex flex-col sm:flex-row gap-3">
           <a href="/audit/" class="inline-flex items-center justify-center px-5 py-2.5 bg-[var(--color-primary-600)] text-white font-semibold rounded-lg hover:bg-[var(--color-primary-700)] transition-colors">
             See the Audit
           </a>
-          <a href="/case-studies/data-platform/" class="inline-flex items-center justify-center px-5 py-2.5 border border-[var(--border)] text-[var(--text-primary)] font-semibold rounded-lg hover:bg-[var(--bg-secondary)] transition-colors">
+          <a href="/case-studies/data-platform/" class="inline-flex items-center justify-center px-5 py-2.5 border border-white/20 text-white font-semibold rounded-lg hover:bg-white/10 transition-colors">
             Related case →
           </a>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- Build -->
-  <section class="py-12 md:py-16 bg-[var(--bg-secondary)]">
-    <div class="mx-auto max-w-4xl px-6">
-      <h2 class="text-sm font-bold uppercase tracking-wide text-[var(--color-primary-600)] mb-8">Build</h2>
-      <div class="grid md:grid-cols-2 gap-8">
-        <div class="p-6 border border-[var(--border)] rounded-lg bg-[var(--bg)]">
-          <Icon name="life-buoy" class="mb-4" />
-          <h3 class="text-xl font-bold text-[var(--text-primary)] mb-3">Project Rescue</h3>
-          <p class="text-sm text-[var(--text-secondary)] mb-4">
-            We take over software that's half-built or abandoned, recover ownership of the code and accounts, and get it to production. You end up owning what runs your business.
-          </p>
-          <a href="/case-studies/listing-los-cabos/" class="text-sm font-semibold text-[var(--color-primary-600)] hover:underline">See Listing Los Cabos →</a>
-        </div>
-        <div class="p-6 border border-[var(--border)] rounded-lg bg-[var(--bg)]">
-          <Icon name="code" class="mb-4" />
-          <h3 class="text-xl font-bold text-[var(--text-primary)] mb-3">Custom Software & Integrations</h3>
-          <p class="text-sm text-[var(--text-secondary)] mb-4">
-            Systems built to measure, APIs, and integrations with the tools you already use (ERP, CRM, legacy). Payments and subscriptions with Stripe.
-          </p>
-          <a href="/case-studies/listing-los-cabos/" class="text-sm font-semibold text-[var(--color-primary-600)] hover:underline">See a rescue + build →</a>
-        </div>
-        <div class="p-6 border border-[var(--border)] rounded-lg bg-[var(--bg)]">
-          <Icon name="code" class="mb-4" />
-          <h3 class="text-xl font-bold text-[var(--text-primary)] mb-3">Custom Software Development</h3>
-          <p class="text-sm text-[var(--text-secondary)] mb-4">
-            Full-stack web applications built to your spec. React, Next.js, Node.js, Laravel. We scope the project first — price defined after a discovery call.
-          </p>
-          <a href="https://calendly.com/juanmanuelzaragoza/30min" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-[var(--color-primary-600)] hover:underline">Book a scoping call →</a>
-        </div>
       </div>
     </div>
   </section>
 
-  <!-- Connect -->
-  <section class="py-12 md:py-16">
-    <div class="mx-auto max-w-4xl px-6">
-      <h2 class="text-sm font-bold uppercase tracking-wide text-[var(--color-primary-600)] mb-8">Connect</h2>
-      <div class="grid md:grid-cols-2 gap-8">
-        <div class="p-6 border border-[var(--border)] rounded-lg">
-          <Icon name="workflow" class="mb-4" />
-          <h3 class="text-xl font-bold text-[var(--text-primary)] mb-3">Automation & Integrations</h3>
-          <p class="text-sm text-[var(--text-secondary)] mb-4">
-            Processes that run on their own: custom connectors, Apps Script, WhatsApp and Manychat bots, and data flows that replace the report someone builds by hand every month.
-          </p>
-          <a href="/case-studies/new-condal/" class="text-sm font-semibold text-[var(--color-primary-600)] hover:underline">See New Condal →</a>
+  <!-- Pillars (zig-zag) -->
+  {pillars.map((pillar, i) => (
+    <section id={pillar.id} class:list={['scroll-mt-24 py-12 md:py-14', i % 2 === 1 && 'bg-[var(--bg-secondary)]']}>
+      <div class="mx-auto max-w-6xl px-6 grid gap-12 lg:grid-cols-12 lg:items-center">
+        <div class:list={['lg:col-span-6', i % 2 === 1 && 'lg:order-2']}>
+          <p class="text-sm font-bold uppercase tracking-wide text-[var(--color-primary-600)] mb-2">{pillar.category}</p>
+          <h2 class="text-2xl font-bold text-[var(--text-primary)] mb-3">{pillar.title}</h2>
+          <p class="text-sm text-[var(--text-secondary)] mb-5" set:html={pillar.text} />
+          {'tags' in pillar && (
+            <ul class="flex flex-wrap gap-2 mb-5">
+              {pillar.tags?.map((tag) => (
+                <li>
+                  <h3 class="text-xs font-medium">
+                    <a href="/services/qa-outsourcing/" class="block rounded-full border border-[var(--border)] px-3 py-1 text-[var(--text-primary)] transition-colors hover:border-[var(--color-primary-600)] hover:text-[var(--color-primary-600)]">{tag}</a>
+                  </h3>
+                </li>
+              ))}
+            </ul>
+          )}
+          <ul class="space-y-3 mb-6">
+            {pillar.items.map((item) => (
+              <li class="border-l-2 border-[var(--border)] pl-4">
+                <div class="flex flex-wrap items-baseline justify-between gap-x-3">
+                  <h3 class="text-sm font-semibold text-[var(--text-primary)]">{item.title}</h3>
+                  {'href' in item && (
+                    <a href={item.href} class="text-xs font-semibold text-[var(--color-primary-600)] hover:underline">{item.link}</a>
+                  )}
+                </div>
+                <p class="text-sm text-[var(--text-secondary)]">{item.text}</p>
+              </li>
+            ))}
+          </ul>
+          <a
+            href={pillar.cta.href}
+            target={pillar.cta.href.startsWith('http') ? '_blank' : undefined}
+            rel={pillar.cta.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+            class="inline-flex items-center justify-center px-5 py-2 text-sm border border-[var(--color-primary-600)] text-[var(--color-primary-600)] font-semibold rounded-lg hover:bg-[var(--color-primary-600)]/10 transition-colors"
+          >
+            {pillar.cta.label}
+          </a>
         </div>
-        <div class="p-6 border border-[var(--border)] rounded-lg">
-          <Icon name="sparkles" class="mb-4" />
-          <h3 class="text-xl font-bold text-[var(--text-primary)] mb-3">Applied AI</h3>
-          <p class="text-sm text-[var(--text-secondary)] mb-4">
-            Only when it adds real value: data agents, assistants, and document parsing that turns PDFs nobody could analyze into structured, queryable data.
-          </p>
-          <a href="/case-studies/ivee/" class="text-sm font-semibold text-[var(--color-primary-600)] hover:underline">See IVEE →</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Clarify -->
-  <section class="py-12 md:py-16 bg-[var(--bg-secondary)]">
-    <div class="mx-auto max-w-4xl px-6">
-      <h2 class="text-sm font-bold uppercase tracking-wide text-[var(--color-primary-600)] mb-8">Clarify</h2>
-      <div class="grid md:grid-cols-2 gap-8">
-        <div class="p-6 border border-[var(--border)] rounded-lg bg-[var(--bg)]">
-          <Icon name="bar-chart-3" class="mb-4" />
-          <h3 class="text-xl font-bold text-[var(--text-primary)] mb-3">Embedded Analytics & BI</h3>
-          <p class="text-sm text-[var(--text-secondary)] mb-4">
-            Dashboards inside your product, with per-customer isolation so every client sees only their data. Apache Superset, BigQuery, and automated reports.
-          </p>
-          <a href="/case-studies/data-platform/" class="text-sm font-semibold text-[var(--color-primary-600)] hover:underline">See the data platform →</a>
-        </div>
-        <div class="p-6 border border-[var(--border)] rounded-lg bg-[var(--bg)]">
-          <Icon name="shield-check" class="mb-4" />
-          <h3 class="text-xl font-bold text-[var(--text-primary)] mb-3">QA Automation & Release Confidence</h3>
-          <p class="text-sm text-[var(--text-secondary)] mb-4">
-            A testing strategy from zero: E2E with Playwright, backend integration tests, and post-deploy quality gates — so releases go from days to minutes.
-          </p>
-          <a href="/case-studies/ticketing-platform/" class="text-sm font-semibold text-[var(--color-primary-600)] hover:underline">See the ticketing platform →</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Test -->
-  <section class="py-12 md:py-16">
-    <div class="mx-auto max-w-4xl px-6">
-      <h2 class="text-sm font-bold uppercase tracking-wide text-[var(--color-primary-600)] mb-4">Test Automation & Quality Assurance</h2>
-      <p class="text-[var(--text-secondary)] mb-8 max-w-3xl">
-        We provide <strong>software test automation services</strong> for US-based engineering teams that need reliable, maintainable QA without hiring full-time. From one-time QA audits to ongoing <strong>automated software testing services</strong>, we cover the full spectrum: critical flow coverage, regression suites, and dedicated QA retainers.
-      </p>
-      <div class="grid md:grid-cols-2 gap-8">
-        <div class="p-6 border border-[var(--border)] rounded-lg">
-          <Icon name="shield-check" class="mb-4" />
-          <h3 class="text-xl font-bold text-[var(--text-primary)] mb-3">QA & Release Risk Audit</h3>
-          <p class="text-sm text-[var(--text-secondary)] mb-4">
-            5–7 business days. Review of your test suite, pipeline and uncovered critical flows. Risk map and prioritized test plan — credited toward the Critical Flows Suite.
-          </p>
-          <a href="/services/qa-outsourcing/" class="text-sm font-semibold text-[var(--color-primary-600)] hover:underline">See QA Outsourcing →</a>
-        </div>
-        <div class="p-6 border border-[var(--border)] rounded-lg">
-          <Icon name="shield-check" class="mb-4" />
-          <h3 class="text-xl font-bold text-[var(--text-primary)] mb-3">Critical Flows Suite</h3>
-          <p class="text-sm text-[var(--text-secondary)] mb-4">
-            3–4 weeks. Playwright E2E for 3–5 revenue-critical flows, wired into your CI as a quality gate so every deploy is verified.
-          </p>
-          <a href="/services/qa-outsourcing/" class="text-sm font-semibold text-[var(--color-primary-600)] hover:underline">See QA Outsourcing →</a>
-        </div>
-        <div class="p-6 border border-[var(--border)] rounded-lg">
-          <Icon name="shield-check" class="mb-4" />
-          <h3 class="text-xl font-bold text-[var(--text-primary)] mb-3">QA Retainer</h3>
-          <p class="text-sm text-[var(--text-secondary)] mb-4">
-            Suite maintenance, flakiness control and tests for every new feature. Up to 40 hours per month.
-          </p>
-          <a href="/services/qa-outsourcing/" class="text-sm font-semibold text-[var(--color-primary-600)] hover:underline">See QA Outsourcing →</a>
-        </div>
-        <div class="p-6 border border-[var(--border)] rounded-lg">
-          <Icon name="shield-check" class="mb-4" />
-          <h3 class="text-xl font-bold text-[var(--text-primary)] mb-3">Contractor</h3>
-          <p class="text-sm text-[var(--text-secondary)] mb-4">
-            Development and/or QA, part-time or full-time — scale up or down as needed.
-          </p>
-          <a href="/services/qa-outsourcing/" class="text-sm font-semibold text-[var(--color-primary-600)] hover:underline">See QA Outsourcing →</a>
+        <div class:list={['lg:col-span-6', i % 2 === 1 && 'lg:order-1']}>
+          <ImagePlaceholder
+            aspect="aspect-[16/10]"
+            label={pillar.imageLabel}
+            filename={pillar.image}
+            src={'src' in pillar ? pillar.src : undefined}
+            alt={'alt' in pillar ? pillar.alt : undefined}
+            sizes="(min-width: 1024px) 480px, 100vw"
+            priority={i === 0}
+          />
         </div>
       </div>
-      <p class="mt-8">
-        <a href="/services/qa-outsourcing/" class="font-semibold text-[var(--color-primary-600)] hover:underline">Need to outsource your entire QA process? →</a>
-      </p>
-    </div>
-  </section>
+    </section>
+  ))}
 
   <!-- CTA -->
   <section class="py-16 md:py-20 bg-[var(--color-primary-600)] text-white">

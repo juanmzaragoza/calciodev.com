@@ -25,6 +25,8 @@ tags: ['rescate de proyecto', 'bienes raíces', 'stripe', 'react', 'firebase']
 draft: false
 ---
 
+import ArchitectureDiagram from '../../../components/case-studies/ArchitectureDiagram.astro';
+
 ## Contexto
 
 Listing Los Cabos es una plataforma inmobiliaria en México. Cuando nos contactaron, el producto venía heredado de otros desarrolladores: una aplicación React + Firebase a medio hacer, con funciones clave rotas, incluyendo la carga de propiedades y el mapa.
@@ -43,6 +45,8 @@ El problema de fondo era la propiedad: **el cliente no era dueño de su propio c
 - Movimos todas las claves a variables de entorno y levantamos un **nuevo entorno de hosting bajo control exclusivo del cliente.**
 - Sumamos autenticación y monetización con **suscripciones de Stripe** — tres planes con límites de publicaciones activas (10 / 30 / 50) y 60 días de prueba gratis.
 - Consolidamos todo en **una sola base de código para dos marcas/ciudades** — Los Cabos y Ciudad de México.
+
+<ArchitectureDiagram slug="listing-los-cabos" alt="Diagrama de arquitectura de la plataforma inmobiliaria unificada de Listing Los Cabos" />
 
 ## Resultado
 

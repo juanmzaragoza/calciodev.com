@@ -4,12 +4,20 @@ import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
 import JsonLd from '../components/seo/JsonLd.astro';
 import Icon from '../components/ui/Icon.astro';
+import ImagePlaceholder from '../components/ui/ImagePlaceholder.astro';
+import listingCover from '../assets/case-studies/listing-los-cabos.webp';
+import ticketingCover from '../assets/case-studies/ticketing-platform.webp';
+import dataCover from '../assets/case-studies/data-platform.webp';
+import governmentCover from '../assets/case-studies/government-systems.webp';
 
 const title = 'Test Automation Services & Software Development';
 const description =
   'QA automation services with Playwright, plus software rescue and tech debt audits for growing B2B teams. Fixed scope, US time zones.';
 
 const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://calciodev.com';
+import ciPipelineImage from '../assets/site/ci-pipeline-playwright-dashboard.jpg';
+import auditPreviewImage from '../assets/site/qa-release-risk-audit-preview.jpg';
+import criticalFlowsImage from '../assets/site/critical-flows-suite-preview.jpg';
 ---
 
 <BaseLayout title={title} description={description}>
@@ -83,6 +91,9 @@ const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://calciodev.
   <section class="relative overflow-hidden bg-[#0d0d0d] pt-24 pb-20 md:pt-32 md:pb-32">
     <img
       src="/hero/home-hero.webp"
+      width="1600"
+      height="894"
+      fetchpriority="high"
       alt="CALCIO — software development and QA automation team working remotely"
       aria-hidden="true"
       class="pointer-events-none absolute inset-0 h-full w-full object-cover object-right select-none"
@@ -135,69 +146,36 @@ const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://calciodev.
         <div class="grid grid-cols-2 items-center gap-6 sm:grid-cols-2 md:grid-cols-4 md:gap-8">
           <img
             src="/logos/clients/datakimia.webp"
+            width="671"
+            height="160"
             alt="Datakimia"
             loading="lazy"
             class="mx-auto max-h-8 w-auto max-w-[130px] object-contain"
           />
           <img
             src="/logos/clients/gcba.webp"
+            width="490"
+            height="160"
             alt="Buenos Aires Ciudad"
             loading="lazy"
             class="mx-auto max-h-10 w-auto max-w-[120px] object-contain"
           />
           <img
             src="/logos/clients/casa-domo.webp"
+            width="529"
+            height="160"
             alt="Casa Domo"
             loading="lazy"
             class="mx-auto max-h-9 w-auto max-w-[130px] object-contain"
           />
           <img
             src="/logos/clients/guruxy.webp"
+            width="556"
+            height="160"
             alt="Guruxy"
             loading="lazy"
             class="mx-auto max-h-8 w-auto max-w-[130px] object-contain"
           />
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Problems We Solve -->
-  <section class="py-16 md:py-24">
-    <div class="mx-auto max-w-4xl px-6">
-      <h2 class="text-3xl md:text-4xl font-bold text-[var(--text-primary)] mb-12 text-center">
-        Problems we solve
-      </h2>
-      <div class="grid md:grid-cols-2 gap-6">
-        <div class="p-6 border border-[var(--border)] rounded-lg">
-          <Icon name="ghost" class="mb-4" />
-          <p class="text-[var(--text-primary)] font-semibold mb-2">The previous developer left</p>
-          <p class="text-[var(--text-secondary)] text-sm">
-            and the project is half-built, with no one who understands the architecture.
-          </p>
-        </div>
-        <div class="p-6 border border-[var(--border)] rounded-lg">
-          <Icon name="lock" class="mb-4" />
-          <p class="text-[var(--text-primary)] font-semibold mb-2">We don't own our code</p>
-          <p class="text-[var(--text-secondary)] text-sm">
-            The previous vendor locked us out. We need control of our infrastructure.
-          </p>
-        </div>
-        <div class="p-6 border border-[var(--border)] rounded-lg">
-          <Icon name="dice-5" class="mb-4" />
-          <p class="text-[var(--text-primary)] font-semibold mb-2">Every release is a gamble</p>
-          <p class="text-[var(--text-secondary)] text-sm">
-            No tests, no CI/CD, manual deployments. We're afraid to ship.
-          </p>
-        </div>
-        <div class="p-6 border border-[var(--border)] rounded-lg">
-          <Icon name="map" class="mb-4" />
-          <p class="text-[var(--text-primary)] font-semibold mb-2">
-            We need to scale, but first...
-          </p>
-          <p class="text-[var(--text-secondary)] text-sm">
-            we need to know what's broken. We need a roadmap, not a rewrite.
-          </p>
         </div>
       </div>
     </div>
@@ -210,134 +188,103 @@ const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://calciodev.
         What we do
       </h2>
 
-      <div class="mb-16">
-        <h3 class="text-xl font-bold text-[var(--color-primary-600)] mb-6">Build</h3>
-        <div class="grid md:grid-cols-2 gap-6">
-          <div class="flex gap-4">
+      <div class="grid gap-6 mb-12 md:grid-cols-2">
+        <a
+          href="/services/#build"
+          class="group flex flex-col rounded-xl border border-[var(--border)] bg-[var(--bg)] p-6 transition-all duration-200 hover:border-[#1D9C58] hover:-translate-y-0.5 hover:shadow-md"
+        >
+          <div class="flex items-center gap-3 mb-5">
             <Icon name="code" />
+            <h3 class="text-xl font-bold text-[var(--color-primary-600)]">Build</h3>
+          </div>
+          <div class="space-y-4 mb-6">
             <div>
-              <h4 class="font-semibold text-[var(--text-primary)] mb-2">
-                Custom Software & Integrations
-              </h4>
-              <p class="text-sm text-[var(--text-secondary)]">
-                Systems to measure, APIs, integrations with existing tools (ERP, CRM, legacy),
-                payments with Stripe.
-              </p>
+              <h4 class="font-semibold text-[var(--text-primary)] mb-1">Custom Software & Integrations</h4>
+              <p class="text-sm text-[var(--text-secondary)]">Systems to measure, APIs, integrations with existing tools (ERP, CRM, legacy), payments with Stripe.</p>
+            </div>
+            <div>
+              <h4 class="font-semibold text-[var(--text-primary)] mb-1">Project Rescue</h4>
+              <p class="text-sm text-[var(--text-secondary)]">Take over a stalled project, recover code ownership and infrastructure control, ship to production.</p>
+            </div>
+            <div>
+              <h4 class="font-semibold text-[var(--text-primary)] mb-1">Custom Software Development</h4>
+              <p class="text-sm text-[var(--text-secondary)]">Full-stack web apps, React, Next.js, Node, Laravel. Scope and price defined after a discovery call.</p>
             </div>
           </div>
-          <div class="flex gap-4">
-            <Icon name="life-buoy" />
-            <div>
-              <h4 class="font-semibold text-[var(--text-primary)] mb-2">Project Rescue</h4>
-              <p class="text-sm text-[var(--text-secondary)]">
-                Take over a stalled project, recover code ownership and infrastructure control, ship
-                to production.
-              </p>
-            </div>
-          </div>
-          <div class="flex gap-4">
-            <Icon name="code" />
-            <div>
-              <h4 class="font-semibold text-[var(--text-primary)] mb-2">
-                Custom Software Development
-              </h4>
-              <p class="text-sm text-[var(--text-secondary)]">
-                Full-stack web apps, React, Next.js, Node, Laravel. Scope and price defined after a
-                discovery call.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="mb-16">
-        <h3 class="text-xl font-bold text-[var(--color-primary-600)] mb-6">Connect</h3>
-        <div class="grid md:grid-cols-2 gap-6">
-          <div class="flex gap-4">
+          <span class="mt-auto text-sm font-semibold text-[var(--color-primary-600)]">
+            Explore Build <span aria-hidden="true" class="inline-block transition-transform duration-200 group-hover:translate-x-1">→</span>
+          </span>
+        </a>
+        <a
+          href="/services/#connect"
+          class="group flex flex-col rounded-xl border border-[var(--border)] bg-[var(--bg)] p-6 transition-all duration-200 hover:border-[#1D9C58] hover:-translate-y-0.5 hover:shadow-md"
+        >
+          <div class="flex items-center gap-3 mb-5">
             <Icon name="workflow" />
+            <h3 class="text-xl font-bold text-[var(--color-primary-600)]">Connect</h3>
+          </div>
+          <div class="space-y-4 mb-6">
             <div>
-              <h4 class="font-semibold text-[var(--text-primary)] mb-2">
-                Automation & Integrations
-              </h4>
-              <p class="text-sm text-[var(--text-secondary)]">
-                Processes that run on their own: WhatsApp and Manychat bots, Apps Script, tool
-                integrations.
-              </p>
+              <h4 class="font-semibold text-[var(--text-primary)] mb-1">Automation & Integrations</h4>
+              <p class="text-sm text-[var(--text-secondary)]">Processes that run on their own: WhatsApp and Manychat bots, Apps Script, tool integrations.</p>
             </div>
           </div>
-        </div>
-      </div>
-
-      <div class="mb-16">
-        <h3 class="text-xl font-bold text-[var(--color-primary-600)] mb-6">Test</h3>
-        <div class="grid md:grid-cols-2 gap-6">
-          <div class="flex gap-4">
+          <span class="mt-auto text-sm font-semibold text-[var(--color-primary-600)]">
+            Explore Connect <span aria-hidden="true" class="inline-block transition-transform duration-200 group-hover:translate-x-1">→</span>
+          </span>
+        </a>
+        <a
+          href="/services/#qa"
+          class="group flex flex-col rounded-xl border border-[var(--border)] bg-[var(--bg)] p-6 transition-all duration-200 hover:border-[#1D9C58] hover:-translate-y-0.5 hover:shadow-md"
+        >
+          <div class="flex items-center gap-3 mb-5">
             <Icon name="shield-check" />
+            <h3 class="text-xl font-bold text-[var(--color-primary-600)]">QA</h3>
+          </div>
+          <div class="space-y-4 mb-6">
             <div>
-              <h4 class="font-semibold text-[var(--text-primary)] mb-2">QA & Release Risk Audit</h4>
-              <p class="text-sm text-[var(--text-secondary)]">
-                5–7 business days. Review of your test suite, pipeline and uncovered critical flows.
-                Risk map + prioritized test plan — credited toward the Critical Flows Suite.
-              </p>
+              <h4 class="font-semibold text-[var(--text-primary)] mb-1">QA & Release Risk Audit</h4>
+              <p class="text-sm text-[var(--text-secondary)]">5–7 business days. Review of your test suite, pipeline and uncovered critical flows. Risk map + prioritized test plan — credited toward the Critical Flows Suite.</p>
+            </div>
+            <div>
+              <h4 class="font-semibold text-[var(--text-primary)] mb-1">Critical Flows Suite</h4>
+              <p class="text-sm text-[var(--text-secondary)]">3–4 weeks. Playwright E2E for 3–5 revenue-critical flows (checkout, payments, login, permissions), wired into CI as a quality gate.</p>
+            </div>
+            <div>
+              <h4 class="font-semibold text-[var(--text-primary)] mb-1">QA Retainer</h4>
+              <p class="text-sm text-[var(--text-secondary)]">Suite maintenance, flakiness control and new-feature tests. Up to 40 hours/month.</p>
+            </div>
+            <div>
+              <h4 class="font-semibold text-[var(--text-primary)] mb-1">Contractor</h4>
+              <p class="text-sm text-[var(--text-secondary)]">Development and/or QA, part-time or full-time.</p>
+            </div>
+            <div>
+              <h4 class="font-semibold text-[var(--text-primary)] mb-1">QA Automation & Release Confidence</h4>
+              <p class="text-sm text-[var(--text-secondary)]">Testing strategy from zero. E2E with Playwright, quality gates post-deploy, fewer surprises.</p>
             </div>
           </div>
-          <div class="flex gap-4">
-            <Icon name="shield-check" />
-            <div>
-              <h4 class="font-semibold text-[var(--text-primary)] mb-2">Critical Flows Suite</h4>
-              <p class="text-sm text-[var(--text-secondary)]">
-                3–4 weeks. Playwright E2E for 3–5 revenue-critical flows (checkout, payments, login,
-                permissions), wired into CI as a quality gate.
-              </p>
-            </div>
-          </div>
-          <div class="flex gap-4">
-            <Icon name="shield-check" />
-            <div>
-              <h4 class="font-semibold text-[var(--text-primary)] mb-2">QA Retainer</h4>
-              <p class="text-sm text-[var(--text-secondary)]">
-                Suite maintenance, flakiness control and new-feature tests. Up to 40 hours/month.
-              </p>
-            </div>
-          </div>
-          <div class="flex gap-4">
-            <Icon name="shield-check" />
-            <div>
-              <h4 class="font-semibold text-[var(--text-primary)] mb-2">Contractor</h4>
-              <p class="text-sm text-[var(--text-secondary)]">
-                Development and/or QA, part-time or full-time.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="mb-16">
-        <h3 class="text-xl font-bold text-[var(--color-primary-600)] mb-6">Clarify</h3>
-        <div class="grid md:grid-cols-2 gap-6">
-          <div class="flex gap-4">
+          <span class="mt-auto text-sm font-semibold text-[var(--color-primary-600)]">
+            Explore QA <span aria-hidden="true" class="inline-block transition-transform duration-200 group-hover:translate-x-1">→</span>
+          </span>
+        </a>
+        <a
+          href="/services/#clarify"
+          class="group flex flex-col rounded-xl border border-[var(--border)] bg-[var(--bg)] p-6 transition-all duration-200 hover:border-[#1D9C58] hover:-translate-y-0.5 hover:shadow-md"
+        >
+          <div class="flex items-center gap-3 mb-5">
             <Icon name="bar-chart-3" />
+            <h3 class="text-xl font-bold text-[var(--color-primary-600)]">Clarify</h3>
+          </div>
+          <div class="space-y-4 mb-6">
             <div>
-              <h4 class="font-semibold text-[var(--text-primary)] mb-2">Embedded Analytics & BI</h4>
-              <p class="text-sm text-[var(--text-secondary)]">
-                Dashboards inside your product, with per-customer isolation. BigQuery, Superset,
-                automated reports.
-              </p>
+              <h4 class="font-semibold text-[var(--text-primary)] mb-1">Embedded Analytics & BI</h4>
+              <p class="text-sm text-[var(--text-secondary)]">Dashboards inside your product, with per-customer isolation. BigQuery, Superset, automated reports.</p>
             </div>
           </div>
-          <div class="flex gap-4">
-            <Icon name="shield-check" />
-            <div>
-              <h4 class="font-semibold text-[var(--text-primary)] mb-2">
-                QA Automation & Release Confidence
-              </h4>
-              <p class="text-sm text-[var(--text-secondary)]">
-                Testing strategy from zero. E2E with Playwright, quality gates post-deploy, fewer
-                surprises.
-              </p>
-            </div>
-          </div>
-        </div>
+          <span class="mt-auto text-sm font-semibold text-[var(--color-primary-600)]">
+            Explore Clarify <span aria-hidden="true" class="inline-block transition-transform duration-200 group-hover:translate-x-1">→</span>
+          </span>
+        </a>
       </div>
 
       <div class="text-center">
@@ -351,62 +298,34 @@ const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://calciodev.
     </div>
   </section>
 
-  <!-- Anchor Offers -->
-  <section class="py-16 md:py-24">
-    <div class="mx-auto max-w-4xl px-6">
-      <h2 class="text-2xl md:text-3xl font-bold text-[var(--text-primary)] mb-10 text-center">
-        Start with a fixed-scope engagement
-      </h2>
-      <div class="grid md:grid-cols-2 gap-6">
-        <!-- Architecture Audit -->
-        <div class="border-2 border-[var(--color-primary-600)] rounded-lg p-8">
-          <span class="text-xs font-semibold uppercase tracking-wide text-[var(--color-primary-600)]">
-            Architecture audit
-          </span>
-          <h3 class="text-xl font-bold text-[var(--text-primary)] mt-2 mb-3">
-            Architecture &amp; Technical Debt Audit
-          </h3>
-          <p class="text-sm text-[var(--text-secondary)] mb-4">
-            Two weeks, fixed scope. We review architecture, security, tests, CI/CD, dependencies and
-            scalability. You get a prioritized roadmap.
-          </p>
-          <p class="text-2xl font-bold text-[var(--color-primary-600)] mb-6">USD 1,000–2,000</p>
-          <a
-            href="/audit/"
-            class="inline-flex items-center justify-center px-5 py-2.5 bg-[var(--color-primary-600)] text-white font-semibold rounded-lg hover:bg-[var(--color-primary-700)] transition-colors w-full text-center"
-          >
-            See the Audit
-          </a>
-        </div>
-
-        <!-- Critical Flows Suite -->
-        <div class="border border-[var(--border)] rounded-lg p-8">
-          <span class="text-xs font-semibold uppercase tracking-wide text-[var(--color-primary-600)]">
-            QA automation
-          </span>
-          <h3 class="text-xl font-bold text-[var(--text-primary)] mt-2 mb-3">
-            Critical Flows Suite
-          </h3>
-          <p class="text-sm text-[var(--text-secondary)] mb-4">
-            Playwright E2E for 3–5 critical flows — checkout, payments, login, permissions — wired
-            into your CI as a quality gate. Fixed scope, 3–4 weeks.
-          </p>
-          <p class="text-2xl font-bold text-[var(--color-primary-600)] mb-6">USD 2,000</p>
-          <a
-            href="https://calendly.com/juanmanuelzaragoza/30min"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center justify-center px-5 py-2.5 border border-[var(--color-primary-600)] text-[var(--color-primary-600)] font-semibold rounded-lg hover:bg-[var(--color-primary-600)]/10 transition-colors w-full text-center"
-          >
-            Book a call
-          </a>
-        </div>
+  <!-- Separator: CI showcase -->
+  <section class="bg-neutral-50 dark:bg-neutral-900/50 py-20">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="mx-auto max-w-3xl text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-[var(--text-primary)] mb-4">
+          Every release verified before it hits production.
+        </h2>
+        <p class="text-lg text-[var(--text-secondary)]">
+          Automated E2E suites wired directly into your CI/CD pipeline.
+        </p>
+      </div>
+      <div class="mx-auto max-w-5xl overflow-hidden rounded-2xl border border-neutral-800/40 shadow-2xl">
+        <ImagePlaceholder
+          aspect="aspect-[16/10]"
+          label="CI/CD Pipeline & Automated Test Runner Showcase"
+          filename="/images/home-ci-showcase.webp"
+          src={ciPipelineImage}
+            sizes="(min-width: 1024px) 1024px, 100vw"
+          alt="Automated CI/CD pipeline and Playwright test runner dashboard"
+          class="!rounded-none"
+          imgClass="!rounded-none"
+        />
       </div>
     </div>
   </section>
 
   <!-- Case Studies -->
-  <section class="py-16 md:py-24 bg-[var(--bg-secondary)]">
+  <section class="py-16 md:py-24">
     <div class="mx-auto max-w-4xl px-6">
       <h2 class="text-3xl md:text-4xl font-bold text-[var(--text-primary)] mb-12 text-center">
         Recent work
@@ -416,8 +335,17 @@ const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://calciodev.
         <!-- Listing Los Cabos -->
         <a
           href="/case-studies/listing-los-cabos/"
-          class="group p-6 border border-[var(--border)] rounded-lg hover:bg-[var(--bg)] transition-colors"
+          class="group p-6 border border-[var(--border)] rounded-lg hover:bg-[var(--bg-secondary)] transition-colors"
         >
+          <div class="relative mb-5 overflow-hidden rounded-xl [&_img]:transition-transform [&_img]:duration-300 group-hover:[&_img]:scale-[1.02]">
+            <ImagePlaceholder
+              aspect="aspect-video"
+              label="Listing Los Cabos"
+              filename="src/assets/case-studies/listing-los-cabos.webp"
+              src={listingCover}
+            />
+            <span class="absolute right-3 top-3 rounded-full bg-black/70 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur-sm">~6 months</span>
+          </div>
           <div class="flex items-start justify-between mb-4">
             <h3 class="text-lg font-bold text-[var(--text-primary)] group-hover:text-[var(--color-primary-600)]">
               Listing Los Cabos
@@ -442,8 +370,17 @@ const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://calciodev.
         <!-- Ticketing Platform -->
         <a
           href="/case-studies/ticketing-platform/"
-          class="group p-6 border border-[var(--border)] rounded-lg hover:bg-[var(--bg)] transition-colors"
+          class="group p-6 border border-[var(--border)] rounded-lg hover:bg-[var(--bg-secondary)] transition-colors"
         >
+          <div class="relative mb-5 overflow-hidden rounded-xl [&_img]:transition-transform [&_img]:duration-300 group-hover:[&_img]:scale-[1.02]">
+            <ImagePlaceholder
+              aspect="aspect-video"
+              label="High-Volume Ticketing"
+              filename="src/assets/case-studies/ticketing-platform.webp"
+              src={ticketingCover}
+            />
+            <span class="absolute right-3 top-3 rounded-full bg-black/70 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur-sm">20 → 91 E2E</span>
+          </div>
           <div class="flex items-start justify-between mb-4">
             <h3 class="text-lg font-bold text-[var(--text-primary)] group-hover:text-[var(--color-primary-600)]">
               High-Volume Ticketing
@@ -468,8 +405,17 @@ const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://calciodev.
         <!-- Data Platform -->
         <a
           href="/case-studies/data-platform/"
-          class="group p-6 border border-[var(--border)] rounded-lg hover:bg-[var(--bg)] transition-colors"
+          class="group p-6 border border-[var(--border)] rounded-lg hover:bg-[var(--bg-secondary)] transition-colors"
         >
+          <div class="relative mb-5 overflow-hidden rounded-xl [&_img]:transition-transform [&_img]:duration-300 group-hover:[&_img]:scale-[1.02]">
+            <ImagePlaceholder
+              aspect="aspect-video"
+              label="Multi-Tenant Data Platform"
+              filename="src/assets/case-studies/data-platform.webp"
+              src={dataCover}
+            />
+            <span class="absolute right-3 top-3 rounded-full bg-black/70 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur-sm">~4,400 files</span>
+          </div>
           <div class="flex items-start justify-between mb-4">
             <h3 class="text-lg font-bold text-[var(--text-primary)] group-hover:text-[var(--color-primary-600)]">
               Multi-Tenant Data Platform
@@ -494,8 +440,17 @@ const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://calciodev.
         <!-- Government -->
         <a
           href="/case-studies/government-systems/"
-          class="group p-6 border border-[var(--border)] rounded-lg hover:bg-[var(--bg)] transition-colors"
+          class="group p-6 border border-[var(--border)] rounded-lg hover:bg-[var(--bg-secondary)] transition-colors"
         >
+          <div class="relative mb-5 overflow-hidden rounded-xl [&_img]:transition-transform [&_img]:duration-300 group-hover:[&_img]:scale-[1.02]">
+            <ImagePlaceholder
+              aspect="aspect-video"
+              label="City-Wide Government Systems"
+              filename="src/assets/case-studies/government-systems.webp"
+              src={governmentCover}
+            />
+            <span class="absolute right-3 top-3 rounded-full bg-black/70 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur-sm">12 systems</span>
+          </div>
           <div class="flex items-start justify-between mb-4">
             <h3 class="text-lg font-bold text-[var(--text-primary)] group-hover:text-[var(--color-primary-600)]">
               City-Wide Government Systems
@@ -529,62 +484,30 @@ const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://calciodev.
     </div>
   </section>
 
-  <!-- How We Work -->
-  <section class="py-16 md:py-24">
-    <div class="mx-auto max-w-4xl px-6">
-      <h2 class="text-3xl md:text-4xl font-bold text-[var(--text-primary)] mb-12 text-center">
-        How we work
-      </h2>
-
-      <div class="grid md:grid-cols-4 gap-6">
-        <div class="text-center">
-          <div class="flex items-center justify-center w-12 h-12 rounded-full bg-[var(--color-primary-600)] text-white font-bold mx-auto mb-4">
-            1
-          </div>
-          <h3 class="font-semibold text-[var(--text-primary)] mb-2">Free 30-min call</h3>
-          <p class="text-sm text-[var(--text-secondary)]">
-            Understand your situation, constraints and goals.
-          </p>
+  <!-- Separator: impact + testimonial -->
+  <section class="border-y border-[var(--border)] bg-emerald-50/40 dark:bg-emerald-950/10 py-16 md:py-20">
+    <div class="mx-auto max-w-5xl px-6">
+      <dl class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+        <div class="flex flex-col-reverse justify-end">
+          <dt class="mt-1 text-sm text-[var(--text-secondary)]">Shipping production systems</dt>
+          <dd class="text-3xl md:text-4xl font-bold tracking-tight text-[#1D9C58]">13+ yrs</dd>
         </div>
-
-        <div class="text-center">
-          <div class="flex items-center justify-center w-12 h-12 rounded-full bg-[var(--color-primary-600)] text-white font-bold mx-auto mb-4">
-            2
-          </div>
-          <h3 class="font-semibold text-[var(--text-primary)] mb-2">Fixed-scope audit</h3>
-          <p class="text-sm text-[var(--text-secondary)]">
-            2 weeks, one deliverable, one price. A roadmap you can act on.
-          </p>
+        <div class="flex flex-col-reverse justify-end">
+          <dt class="mt-1 text-sm text-[var(--text-secondary)]">E2E tests on a ticketing platform</dt>
+          <dd class="text-3xl md:text-4xl font-bold tracking-tight text-[#1D9C58]">20 → 91</dd>
         </div>
-
-        <div class="text-center">
-          <div class="flex items-center justify-center w-12 h-12 rounded-full bg-[var(--color-primary-600)] text-white font-bold mx-auto mb-4">
-            3
-          </div>
-          <h3 class="font-semibold text-[var(--text-primary)] mb-2">Build or QA coverage</h3>
-          <p class="text-sm text-[var(--text-secondary)]">
-            Weekly updates. Transparent progress. Scope changes in writing.
-          </p>
+        <div class="flex flex-col-reverse justify-end">
+          <dt class="mt-1 text-sm text-[var(--text-secondary)]">Zero-downtime BI upgrades</dt>
+          <dd class="text-3xl md:text-4xl font-bold tracking-tight text-[#1D9C58]">4.1 → 6.1</dd>
         </div>
-
-        <div class="text-center">
-          <div class="flex items-center justify-center w-12 h-12 rounded-full bg-[var(--color-primary-600)] text-white font-bold mx-auto mb-4">
-            4
-          </div>
-          <h3 class="font-semibold text-[var(--text-primary)] mb-2">You own it</h3>
-          <p class="text-sm text-[var(--text-secondary)]">
-            Code, infrastructure, accounts, documentation. All yours.
-          </p>
+        <div class="flex flex-col-reverse justify-end">
+          <dt class="mt-1 text-sm text-[var(--text-secondary)]">Mission-critical public systems</dt>
+          <dd class="text-3xl md:text-4xl font-bold tracking-tight text-[#1D9C58]">12</dd>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Testimonial -->
-  <section class="py-16 md:py-24 bg-[var(--bg-secondary)]">
-    <div class="mx-auto max-w-2xl px-6">
-      <blockquote class="text-center">
-        <p class="text-lg text-[var(--text-primary)] mb-6">
+      </dl>
+      <div class="border-t border-neutral-200 dark:border-neutral-800 my-10"></div>
+      <blockquote class="mx-auto max-w-3xl text-center">
+        <p class="text-xl md:text-2xl font-medium leading-relaxed text-[var(--text-primary)] mb-6">
           "Juan Manuel helped us overhaul our entire platform — from design to security to
           subscriptions. He not only resolved the existing issues but positioned the platform for
           future growth. We now have full control of a system that genuinely works."
@@ -616,6 +539,81 @@ const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://calciodev.
           </a>
         </p>
       </blockquote>
+    </div>
+  </section>
+
+  <!-- Anchor Offers -->
+  <section class="dark relative overflow-hidden bg-[#0d0d0d] py-16 md:py-24">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(29,156,88,0.18),transparent_65%)]"></div>
+    <div class="relative mx-auto max-w-4xl px-6">
+      <h2 class="text-2xl md:text-3xl font-bold text-white mb-10 text-center">
+        Start with a fixed-scope engagement
+      </h2>
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- Architecture Audit -->
+        <div class="border-2 border-[#1D9C58]/50 bg-white/[0.04] rounded-xl p-8">
+          <ImagePlaceholder
+            aspect="aspect-[16/7]"
+            label="Audit report preview"
+            filename="/images/home-audit-preview.webp"
+            src={auditPreviewImage}
+            sizes="(min-width: 768px) 560px, 125vw"
+            alt="Architecture and technical debt audit scorecard"
+            imgClass="scale-[1.25]"
+            class="mb-6"
+          />
+          <span class="text-xs font-semibold uppercase tracking-wide text-[var(--color-primary-400)]">
+            Architecture audit
+          </span>
+          <h3 class="text-xl font-bold text-[var(--text-primary)] mt-2 mb-3">
+            Architecture &amp; Technical Debt Audit
+          </h3>
+          <p class="text-sm text-[var(--text-secondary)] mb-4">
+            Two weeks, fixed scope. We review architecture, security, tests, CI/CD, dependencies and
+            scalability. You get a prioritized roadmap.
+          </p>
+          <p class="text-2xl font-bold text-[var(--color-primary-400)] mb-6">USD 1,000–2,000</p>
+          <a
+            href="/audit/"
+            class="inline-flex items-center justify-center px-5 py-2.5 bg-[var(--color-primary-600)] text-white font-semibold rounded-lg hover:bg-[var(--color-primary-700)] transition-colors w-full text-center"
+          >
+            See the Audit
+          </a>
+        </div>
+
+        <!-- Critical Flows Suite -->
+        <div class="border border-white/10 bg-white/[0.02] rounded-xl p-8">
+          <ImagePlaceholder
+            aspect="aspect-[16/7]"
+            label="Critical Flows Suite preview"
+            filename="/images/home-critical-flows-preview.webp"
+            src={criticalFlowsImage}
+            sizes="(min-width: 768px) 560px, 125vw"
+            alt="Playwright critical flows E2E test report"
+            imgClass="scale-[1.25]"
+            class="mb-6"
+          />
+          <span class="text-xs font-semibold uppercase tracking-wide text-[var(--color-primary-400)]">
+            QA automation
+          </span>
+          <h3 class="text-xl font-bold text-[var(--text-primary)] mt-2 mb-3">
+            Critical Flows Suite
+          </h3>
+          <p class="text-sm text-[var(--text-secondary)] mb-4">
+            Playwright E2E for 3–5 critical flows — checkout, payments, login, permissions — wired
+            into your CI as a quality gate. Fixed scope, 3–4 weeks.
+          </p>
+          <p class="text-2xl font-bold text-[var(--color-primary-400)] mb-6">USD 2,000</p>
+          <a
+            href="https://calendly.com/juanmanuelzaragoza/30min"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center px-5 py-2.5 border border-white/30 text-white font-semibold rounded-lg hover:bg-white/10 transition-colors w-full text-center"
+          >
+            Book a call
+          </a>
+        </div>
+      </div>
     </div>
   </section>
 

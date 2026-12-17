@@ -1,0 +1,55 @@
+---
+import { Image } from 'astro:assets';
+
+interface Props {
+  /** Tailwind aspect class, e.g. "aspect-video" or "aspect-[4/3]" */
+  aspect: string;
+  /** Short description of the image that goes here (also the default alt text) */
+  label: string;
+  /** Suggested file name or path for the final image */
+  filename: string;
+  /** Public URL or imported asset. When set, the image replaces the placeholder */
+  src?: string | ImageMetadata;
+  alt?: string;
+  class?: string;
+  /** Extra classes for the image itself, e.g. "scale-[1.04]" to trim built-in margins */
+  imgClass?: string;
+  /** Rendered width hint for the responsive sources of imported assets */
+  sizes?: string;
+  /** Set for the image at the top of a page, so it is not lazy-loaded */
+  priority?: boolean;
+}
+
+const { aspect, label, filename, src, alt = label, class: className, imgClass, sizes = '100vw', priority = false } = Astro.props;
+const loading = priority ? 'eager' : 'lazy';
+const fetchpriority = priority ? 'high' : undefined;
+---
+
+{src ? (
+  <div class:list={['w-full overflow-hidden rounded-xl', aspect, className]}>
+    {typeof src === 'string' ? (
+      <img src={src} alt={alt} loading={loading} fetchpriority={fetchpriority} decoding="async" class:list={['w-full h-full object-cover object-center rounded-xl', imgClass]} />
+    ) : (
+      <Image
+        src={src}
+        alt={alt}
+        widths={[480, 768, 1024, 1600].filter((w) => w <= src.width)}
+        sizes={sizes}
+        loading={loading}
+        fetchpriority={fetchpriority}
+        decoding="async"
+        class:list={['w-full h-full object-cover object-center rounded-xl', imgClass]} />
+    )}
+  </div>
+) : (
+  <div
+    class:list={[
+      'flex w-full flex-col items-center justify-center gap-2 overflow-hidden p-4 text-center bg-neutral-100 dark:bg-neutral-900 border border-dashed border-neutral-300 dark:border-neutral-700 rounded-xl',
+      aspect,
+      className,
+    ]}
+  >
+    <span class="text-sm font-medium text-neutral-600 dark:text-neutral-400">{label}</span>
+    <span class="font-mono text-xs break-all text-neutral-500">{filename}</span>
+  </div>
+)}

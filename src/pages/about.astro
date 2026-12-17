@@ -28,12 +28,12 @@ const description = 'CALCIO DEV LLC is a software studio that builds, automates 
   <Header slot="header" />
 
   <!-- Hero -->
-  <section class="bg-[var(--bg)] pt-20 pb-12 md:pt-28 md:pb-16">
-    <div class="mx-auto max-w-3xl px-6 text-center">
-      <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-[var(--text-primary)] mb-6">
-        We build, automate and <a href="/services/" class="underline underline-offset-4 decoration-[var(--color-primary-600)] hover:text-[var(--color-primary-600)]">rescue</a> software.
+  <section class="bg-[#0d0d0d] py-14 md:py-20">
+    <div class="mx-auto max-w-6xl px-6">
+      <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-white mb-6 max-w-3xl">
+        We build, automate and <a href="/services/" class="underline underline-offset-4 decoration-[var(--color-primary-400)] hover:text-[var(--color-primary-400)]">rescue</a> software.
       </h1>
-      <p class="text-lg text-[var(--text-secondary)]">
+      <p class="text-lg md:text-xl text-white/75 max-w-2xl">
         CALCIO is a software studio for companies that have outgrown their systems. We take technical ownership of what matters, and hand it back to you working — and yours.
       </p>
     </div>
@@ -57,33 +57,35 @@ const description = 'CALCIO DEV LLC is a software studio that builds, automates 
 
   <!-- Founder -->
   <section class="py-12 md:py-16 bg-[var(--bg-secondary)]">
-    <div class="mx-auto max-w-2xl px-6">
+    <div class="mx-auto max-w-2xl lg:max-w-3xl px-6">
       <div class="p-8 border border-[var(--border)] rounded-lg bg-[var(--bg)]">
-        <div class="flex items-center gap-5 mb-6">
+        <div class="flex flex-col md:flex-row md:items-start gap-6">
           <img
             src="/juan-manuel-zaragoza.webp"
             alt="Juan Manuel Zaragoza, founder of CALCIO"
-            width="80"
-            height="80"
+            width="600"
+            height="800"
             loading="lazy"
-            class="h-20 w-20 rounded-full object-cover border border-[var(--border)]"
+            class="w-full md:w-56 md:shrink-0 aspect-[3/4] object-cover rounded-xl border border-[var(--border)]"
           />
-          <div>
-            <h2 class="text-2xl font-bold text-[var(--text-primary)]">Juan Manuel Zaragoza</h2>
-            <p class="text-sm text-[var(--color-primary-600)] font-semibold">Founder · CALCIO DEV LLC</p>
+          <div class="flex-1">
+            <div class="mb-6">
+              <h2 class="text-2xl font-bold text-[var(--text-primary)]">Juan Manuel Zaragoza</h2>
+              <p class="text-sm text-[var(--color-primary-600)] font-semibold">Founder · CALCIO DEV LLC</p>
+            </div>
+            <div class="space-y-4 text-[var(--text-secondary)] text-sm">
+              <p>
+                Juan Manuel has spent over fifteen years building and leading software. For nearly seven of them, he was the technical lead for systems inside the City of Buenos Aires' Ministry of Modernization — public infrastructure where traceability and reliability were not negotiable.
+              </p>
+              <p>
+                Since then, he's rescued inherited platforms, built multi-tenant data systems in production, and set up testing and release processes from zero for teams that were shipping on faith. He founded CALCIO to do that work for more companies.
+              </p>
+            </div>
+            <div class="flex gap-4 mt-6">
+              <a href="https://www.linkedin.com/in/juanmzaragoza/" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-[var(--color-primary-600)] hover:underline">LinkedIn →</a>
+              <a href="https://juanmazaragoza.com" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-[var(--color-primary-600)] hover:underline">juanmazaragoza.com →</a>
+            </div>
           </div>
-        </div>
-        <div class="space-y-4 text-[var(--text-secondary)] text-sm">
-          <p>
-            Juan Manuel has spent over fifteen years building and leading software. For nearly seven of them, he was the technical lead for systems inside the City of Buenos Aires' Ministry of Modernization — public infrastructure where traceability and reliability were not negotiable.
-          </p>
-          <p>
-            Since then, he's rescued inherited platforms, built multi-tenant data systems in production, and set up testing and release processes from zero for teams that were shipping on faith. He founded CALCIO to do that work for more companies.
-          </p>
-        </div>
-        <div class="flex gap-4 mt-6">
-          <a href="https://www.linkedin.com/in/juanmzaragoza/" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-[var(--color-primary-600)] hover:underline">LinkedIn →</a>
-          <a href="https://juanmazaragoza.com" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-[var(--color-primary-600)] hover:underline">juanmazaragoza.com →</a>
         </div>
       </div>
     </div>
