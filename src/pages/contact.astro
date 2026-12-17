@@ -8,6 +8,8 @@ const title = 'Contact';
 const description = 'Book a 30-minute technical call, or reach us by email. We work in UTC-5, overlapping US business hours, in English and Spanish.';
 
 const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://calciodev.com';
+import { Image } from 'astro:assets';
+import calendarPreview from '../assets/site/contact-calendar-preview.jpg';
 ---
 
 <BaseLayout title={title} description={description}>
@@ -79,12 +81,20 @@ const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://calciodev.
         </div>
       </div>
 
-      <!-- Calendar: replace the placeholder block with the embed iframe -->
+      <!-- Calendar card: swap the preview for the embed iframe if it is ever added -->
       <div class="lg:col-span-7 flex min-h-[520px] flex-col rounded-xl border-2 border-[var(--color-primary-600)] p-6 md:p-8">
         <h2 class="text-xl font-bold text-[var(--text-primary)] mb-2">Book a 30-min call</h2>
         <p class="text-sm text-[var(--text-secondary)] mb-6">Pick a time that works for you. We'll come prepared.</p>
-        <div class="flex flex-1 items-center justify-center rounded-xl border border-dashed border-neutral-300 dark:border-neutral-700 bg-neutral-100 dark:bg-neutral-900 p-6 text-center mb-6">
-          <p class="text-sm text-neutral-600 dark:text-neutral-400">Pick your time on our calendar using the button below.</p>
+        <div class="flex flex-1 flex-col justify-center mb-6">
+          <Image
+            src={calendarPreview}
+            alt="Illustration of calendars and a clock for scheduling a call"
+            widths={[480, 768, 1024, 1600]}
+            sizes="(min-width: 1024px) 600px, 100vw"
+            loading="eager"
+            class="h-auto w-full rounded-xl border border-neutral-200 dark:border-neutral-800 shadow-sm"
+          />
+          <p class="mt-4 text-center text-sm text-[var(--text-secondary)]">Pick your time on our calendar using the button below.</p>
         </div>
         <a href="https://calendly.com/juanmanuelzaragoza/30min" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-6 py-3 bg-[var(--color-primary-600)] text-white font-semibold rounded-lg hover:bg-[var(--color-primary-700)] transition-colors">
           Open the calendar
